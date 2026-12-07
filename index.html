@@ -4326,6 +4326,14 @@ html.igf-on:not(.igf-cover) .app>:not(.igf):not(.toast):not(.toasts){transition:
 .malb-i img,.malb-i video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .malb-pl{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:9px;display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.malb,.malb.out,.malb-cv img,.malb-cv video,.malb-t,.malb-i{animation:none!important}}
+
+/* ===== v70: smoothness on phones =====
+   measured with a 4x slowed CPU: Home dropped a fifth of its scroll frames. The culprits were endless "shine" sweeps that
+   animate background-position (a full repaint every frame) and nine floating hearts. On phones (html.lite) they stop;
+   the cheap transform loops stay. The top bar no longer re-renders the app when you start scrolling (JS). */
+html.lite .shine,html.lite .shiny,html.lite .wcard.shine{animation:none!important}
+html.lite .fh,html.lite .twinkle{display:none!important}
+html.lite .app .av{animation:none!important}
 </style>
 </head>
 <body>
@@ -4342,7 +4350,7 @@ const LS_CK = 'tm-diary-cookie', LS_PING = 'tm-diary-ping-';
 const LS_ME = 'tm-diary-me', LS_PREF = 'tm-diary-prefs', LS_DATA = 'tm-diary-v1';
 const DEF_PREFS = { walkSongs: false, homeStyle: 'Love note', lockPrivate: true, bwPhotos: false, accent: 'Strawberry', fx: 'Cute', intros: 'Always', ring: 'warm', bdrop: 'velvet', sound: true };
 const MAX_BYTES = 20 * 1024 * 1024, WALK_MAX = 280 * 1024 * 1024, WALK_SHRINK = 100 * 1024 * 1024, WALK_SEC = 600;
-const APP_VERSION = '1.9.1';
+const APP_VERSION = '1.9.2';
 const isObjX = x => x && typeof x === 'object' && !Array.isArray(x);
 const mergeDeep = (a, b) => { const o = { ...(a || {}) }; Object.keys(b || {}).forEach(k => { o[k] = isObjX(b[k]) && isObjX(o[k]) ? mergeDeep(o[k], b[k]) : b[k]; }); return o; };
 const MEDIA_RE = /^[al]:[A-Za-z0-9._-]{3,}$/;
@@ -4803,7 +4811,8 @@ class App extends Component {
     addEventListener('resize', this.onRs, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.onRs);
     setTimeout(this.onRs, 350);
-    this.onSc = () => { const sc = scrollY > 8; if (sc !== this.state.scrolled) this.setState({ scrolled: sc }); };
+    // the top bar turns solid once you scroll: flip its class directly instead of re-rendering the whole app (that was a stutter)
+    this.onSc = () => { const sc = scrollY > 8; if (sc === this._scd) return; this._scd = sc; const tb = document.querySelector('.topbar'); if (tb) tb.classList.toggle('solid', sc); };
     addEventListener('scroll', this.onSc, { passive: true });
     this.onKey = e => { if (e.target.closest && e.target.closest('input,textarea,[contenteditable]')) return; if (e.metaKey || e.ctrlKey || e.altKey) return; const n = e.key === '0' ? 10 : +e.key; if (n >= 1 && n <= PAGE_IDS.length) this.goDir(PAGE_IDS[n - 1]); };
     addEventListener('keydown', this.onKey);
@@ -4974,6 +4983,7 @@ class App extends Component {
     return D.access_token;
   }
   async walkExtras(w, force) {
+    return {}; // Strava & Spotify were removed (Dec 2026)
     const S = this.store, d = S.d, hasSt = u => linkOf(d, 'strava-' + u), hasSp = u => linkOf(d, 'spotify-' + u), us = [w.author, other(w.author)], patch = {};
     if (!force && w.xAt && Date.now() - w.xAt < 5 * 6e4) return patch;
     if ((force || !w.strava) && us.some(hasSt)) {
@@ -5010,7 +5020,7 @@ class App extends Component {
     const dates = [...new Set(d.walks.map(w => w.date))].sort(), i0 = dates.indexOf(day); let streak = 1;
     for (let i = i0; i > 0 && Math.round((parse(dates[i]) - parse(dates[i - 1])) / 864e5) === 1; i--) streak++;
     const cof = ((d.days || {})[day] || {}).cof || {}, au = new Set(ws.map(w => w.author)), seen = new Set();
-    const meta = { day, n: i0 + 1, at: ws[0].at, together: ws.some(w => w.together), split: !ws.some(w => w.together) && new Set(ws.filter(w => w.kind !== 'p').map(w => w.author)).size > 1, cof: Object.keys(cof).filter(u => cof[u]), strava: (ws.find(w => w.strava) || {}).strava || null, songs: this.state.prefs.walkSongs ? ws.flatMap(w => w.songs || []).filter(x => !seen.has(x.id) && seen.add(x.id)) : [], streak, dateL: fmt(day, { weekday: 'long', day: 'numeric', month: 'long' }) };
+    const meta = { day, n: i0 + 1, at: ws[0].at, together: ws.some(w => w.together), split: !ws.some(w => w.together) && new Set(ws.filter(w => w.kind !== 'p').map(w => w.author)).size > 1, cof: Object.keys(cof).filter(u => cof[u]), strava: null, songs: [], streak, dateL: fmt(day, { weekday: 'long', day: 'numeric', month: 'long' }) };
     Object.assign(meta, vlogLines(meta));
     this.setState({ vlog: { day, meta, walks: ws } });
   }
@@ -5342,7 +5352,7 @@ class App extends Component {
 
   topbar(v) {
     const s = this.state;
-    return html`<div class=${'topbar' + (s.scrolled ? ' solid' : '')}><span class="glass-bg"></span><div class="in" style="position:relative">
+    return html`<div class=${'topbar' + (scrollY > 8 ? ' solid' : '')}><span class="glass-bg"></span><div class="in" style="position:relative">
       <button class=${'avbtn' + (this.partnerHere() ? ' both' : '')} aria-label="Tap for a smooch" data-burst="none" onClick=${ev => this.smooch(ev)}>${this.partnerHere() ? html`<i class="av-heart" aria-hidden="true">💗</i>` : null}
         ${[v.me, v.pa].map((u, i) => html`<span class=${'av ' + (i ? 'bob2' : 'bob')} style=${'background:' + avOf(u) + (i ? ';margin-left:-12px;width:34px;height:34px;font-size:14px;align-self:flex-end' : '')}>${this.state.prefs.avs === 'emo' ? (u === 'Tyara' ? '🌸' : '🧸') : u[0]}</span>`)}
       </button>
@@ -6133,7 +6143,7 @@ class App extends Component {
       return html`<div class="wk-cf"><button class=${'wk-cfb' + (mine ? ' on' : '')} aria-pressed=${mine} onClick=${ev => { tick(); S.day(k, 'cof', me, mine ? 0 : Date.now()); if (!mine) { sfx('ding'); boom(ev, '☕|🤎|💗', 12, 100); } else sfx('click'); }}><span>☕</span>${mine ? 'Coffee after ✓' : 'Coffee after?'}</button>
         <span class=${'wk-cfp' + (theirs ? ' on' : '')}><span class="av" style=${'background:' + avOf(v.pa)}>${v.pa[0]}</span>${theirs ? v.pa + ' too ☕' : v.pa + ': not yet'}</span>
         ${k === v.t && !theirs ? html`<button class="wk-ask" aria-label=${'Ask ' + v.pa + ' for coffee'} data-burst="none" onClick=${ev => this.sendPing(v, 'cof', ev)}>Ask ☕</button>` : null}</div>`; };
-    const vlogBtn = (k, ws, big) => { const st = (ws.find(w => w.strava) || {}).strava, sg = this.state.prefs.walkSongs ? ws.flatMap(w => w.songs || [])[0] : null, nP = ws.filter(w => w.kind === 'p').length, nV = ws.length - nP;
+    const vlogBtn = (k, ws, big) => { const st = null, sg = null, nP = ws.filter(w => w.kind === 'p').length, nV = ws.length - nP;
       return html`<button class=${'wk-play' + (big ? '' : ' sm')} onClick=${() => this.openVlog(k)}><span class="wk-pl-ic" aria-hidden="true">▶</span><span class="wk-pl-t"><b>${big ? "Today's vlog is ready" : 'Watch the vlog'}</b><small>auto-edited · ${[nV ? nV + ' clip' + (nV > 1 ? 's' : '') : '', nP ? nP + ' photo' + (nP > 1 ? 's' : '') : ''].filter(Boolean).join(' + ')}${st ? ' · 🏃 ' + st.km + ' km' : ''}${sg ? ' · 🎵 ' + sg.n : ''}</small></span></button>`; };
     return html`<div class=${'ptw pt-' + WT.cur}>
       ${this.cover('walk #' + walkNo + ' · ' + fmt(v.t, { weekday: 'short', day: 'numeric', month: 'short' }), 'Daily walk vlog', '👟')}
@@ -6142,8 +6152,6 @@ class App extends Component {
         <div class="stack" data-pt="film">
           <div class="wk-m rv"><span>🎯</span><b>${WALKS[v.dayIdx % WALKS.length]}</b></div>
           ${todayW.length && !W.url && W.shrink == null ? html`<div class="wk-today rv pop">${vlogBtn(v.t, todayW, true)}${cofRow(v.t)}</div>` : null}
-          <div class="wk-links rv"><button class=${'wk-lk lk-st' + (stL ? ' on' : '') + (stL && stL.broken ? ' bad' : '')} onClick=${() => { tick(); this.openSheet('links'); }}><b>🏃</b><span>${stL ? (stL.broken ? 'Relink Strava' : 'Strava linked') : 'Link Strava'}</span></button>
-            <button class=${'wk-lk lk-spo wk-sptg' + (this.state.prefs.walkSongs ? ' on' : '')} role="switch" aria-checked=${!!this.state.prefs.walkSongs} onClick=${() => { tick(); const on = !this.state.prefs.walkSongs; this.setPref('walkSongs', on); if (on && !spL) this.openSheet('links'); else this.toast(on ? 'Spotify songs on for walk vlogs 🎵' : 'Spotify songs off 🤫'); }}><b>🎵</b><span>${this.state.prefs.walkSongs ? (spL ? (spL.broken ? 'Relink Spotify' : 'Spotify songs') : 'Link Spotify') : 'Spotify off'}</span><i class="wk-sw"></i></button></div>
           <div class="seg" style="background:#fff;align-self:flex-start;box-shadow:var(--shadow)">
             <button class=${W.together ? 'on' : ''} onClick=${() => this.setW({ together: true })}>👫 Together</button>
             <button class=${!W.together ? 'on' : ''} onClick=${() => this.setW({ together: false })}>📍📍 Apart</button>
@@ -6165,7 +6173,6 @@ class App extends Component {
           ${W.url ? html`<div class="card rv pop" style="display:flex;flex-direction:column;gap:10px">
             <input class="inp" type="text" placeholder="caption it… 'the dog that ignored us' 🐶" value=${v.f.wCap} onInput=${v.on.wCap} />
             <button class=${'wk-cfsw' + (W.cof ? ' on' : '')} role="switch" aria-checked=${!!W.cof} onClick=${() => { tick(); sfx(W.cof ? 'click' : 'ding'); this.setW({ cof: !W.cof }); }}><span class="wk-cfsw-e">☕</span><span class="wk-cfsw-t"><b>Coffee after the walk</b><small>${W.cof ? 'added to the vlog ending' : 'tap if you are grabbing one'}</small></span><i class="wk-sw"></i></button>
-            ${stL || (spL && this.state.prefs.walkSongs) ? html`<p class="wk-auto">✨ ${[stL ? '🏃 your Strava route' : '', spL && this.state.prefs.walkSongs ? '🎵 the songs you played' : ''].filter(Boolean).join(' and ')} get added to the vlog by themselves.</p>` : null}
             <div class="wk-saverow"><button class="btn lg" data-burst="👟|🌳|🌤️|✨" disabled=${!!W.busy} onClick=${() => this.walkSave()}>${W.busy ? 'Saving' + (typeof W.busy === 'string' ? ' ' + W.busy : '') + '… 💾' : '💾 Save walk' + ((W.items || []).length > 1 ? ' · ' + W.items.length : '')}</button>
             <button class="btn out" disabled=${!!W.busy} data-burst="none" onClick=${() => { (W.items || []).forEach(x => URL.revokeObjectURL(x.url)); this.setW({ items: [], blob: null, url: null, err: '' }); }}>🔄 Start over</button></div></div>` : null}
         </div>
@@ -6176,7 +6183,7 @@ class App extends Component {
           ${(() => { const ks = Object.keys(groups).sort().reverse(), all = !!this.state.wkAll; return html`${(all ? ks : ks.slice(0, 5)).map(k => { const ws = groups[k]; return html`<div key=${k} class="card rv" style="display:flex;flex-direction:column;gap:10px">
             <div class="row" style="gap:8px"><b class="fr" style="font-size:18px;margin-right:auto">${fmt(k, { weekday: 'long', day: 'numeric', month: 'short' })}</b><span class="chip" style="background:#d3f3e4;color:#24745a">${ws.some(w => w.together) ? '👫 together' : (new Set(ws.map(w => w.author)).size > 1 ? '📍📍 both walked' : '📍 apart')}</span></div>
             ${vlogBtn(k, ws, false)}
-            ${(() => { const st = (ws.find(w => w.strava) || {}).strava; return st ? html`<div class="wk-stv"><span class="wk-stv-ic">🏃</span><span><b>${st.km}</b> km</span><span><b>${durTxt(st.sec)}</b> time</span><span><b>${paceTxt(st.sec, st.km)}</b> /km</span></div>` : null; })()}
+            ${(() => { const st = null; return st ? html`<div class="wk-stv"><span class="wk-stv-ic">🏃</span><span><b>${st.km}</b> km</span><span><b>${durTxt(st.sec)}</b> time</span><span><b>${paceTxt(st.sec, st.km)}</b> /km</span></div>` : null; })()}
             ${cofRow(k)}
             ${ws.length > 2 && !(this.state.wkOpen || {})[k] ? html`<button class="wk-pile" aria-label=${'Spread out ' + ws.length + ' clips and photos'} onClick=${() => { tick(); this.setState(z => ({ wkOpen: { ...(z.wkOpen || {}), [k]: true } })); }}>
                 <span class="wk-pcs">${ws.slice(0, 3).reverse().map((w, j, a) => html`<span key=${w.id} class="wk-pc" style=${'--j:' + (a.length - 1 - j)}>${w.kind === 'p' ? html`<img src=${S.url(w.media)} alt="" loading="lazy" />` : html`<video src=${S.url(w.media) + '#t=0.6'} muted playsInline preload="metadata"></video>`}</span>`)}</span>
@@ -7205,7 +7212,6 @@ ${d.booths.length ? html`<div class="row" style="justify-content:space-between;a
             return html`<button class="lk-set" onClick=${() => { tick(); this.toast('Syncing with our computer… 🖥️'); Promise.resolve(window.ourHomeSync()).then(() => { this.toast('All synced with our computer ✓'); this.setState({}); }, () => { (window.ourHomeFind ? window.ourHomeFind() : Promise.resolve(false)).then(ok => this.toast(ok ? 'Found our computer again ✓' : "Can't reach our computer right now. It'll sync when it's back 🖥️")); }); }}>
               <span>🖥️</span><b>Our computer ${hs.ok === false ? '· offline' : '· connected'}</b><small>${hs.pending ? hs.pending + ' waiting to sync · ' : ''}${ago == null ? 'not synced yet' : ago < 1 ? 'synced just now' : 'synced ' + (ago < 60 ? ago + ' min' : Math.round(ago / 60) + ' h') + ' ago'} · tap to sync now</small><i>⟳</i></button>`; })()
           : html`<button class="lk-set" onClick=${() => { tick(); window.ourHomeForm(() => {}); }}><span>🖥️</span><b>Keep everything on our computer</b><small>connect this phone to your home server</small><i>›</i></button>`) : null}
-        <button class="lk-set" onClick=${() => { tick(); this.openSheet('links'); }}><span>🏃🎵</span><b>Strava & Spotify</b><small>${(S.d.links || []).filter(l => /^(strava|spotify)-/.test(l.id)).map(l => (l.kind === 'strava' ? 'Strava' : 'Spotify') + ' · ' + l.who).join(', ') || 'route, stats and songs on walk vlogs'}</small><i>›</i></button>
         <div class="sec">Backup</div>
         <div class="bk-row">
           <button class="bk-b" disabled=${!!s.bk} onClick=${() => this.backupExport()}><b>💾</b><span>Save a backup</span><small>pages, letters, photos, clips</small></button>
