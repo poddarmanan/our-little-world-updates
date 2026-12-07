@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Linking… · Our Little World</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{display:grid;place-items:center;padding:24px;box-sizing:border-box;font-family:Nunito,system-ui,sans-serif;color:#4a2c3a;
+    background:radial-gradient(circle at 20% 10%,#ffd1df,transparent 50%),radial-gradient(circle at 90% 90%,#d9ccff,transparent 50%),#fff6f9}
+  .c{max-width:360px;width:100%;background:#fff;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 24px 48px -24px rgba(194,24,91,.35)}
+  .e{font-size:52px;display:block;animation:b 1.6s ease-in-out infinite}
+  @keyframes b{50%{transform:translateY(-6px) rotate(-6deg)}}
+  h1{font-size:22px;margin:10px 0 6px}
+  p{margin:0 0 18px;color:#8a6a7a;font-weight:700;font-size:14px;line-height:1.45}
+  a{display:block;height:52px;line-height:52px;border-radius:99px;color:#fff;font-weight:800;text-decoration:none;font-size:16px;
+    background:linear-gradient(160deg,#ff8fb3,#e0457b);box-shadow:0 10px 22px -10px rgba(224,69,123,.8)}
+  small{display:block;margin-top:14px;color:#b39aa6;font-weight:700}
+</style>
+</head>
+<body>
+<div class="c">
+  <span class="e" id="e">🔗</span>
+  <h1 id="h">Almost linked…</h1>
+  <p id="p">Taking you back to Our Little World.</p>
+  <a id="go" href="#">💗 Back to Our Little World</a>
+  <small id="s">If nothing happens, tap the button.</small>
+</div>
+<script>
+(function () {
+  var q = location.search.slice(1), P = new URLSearchParams(q), st = P.get('state') || '', parts = st.split('.');
+  var svc = parts[0] === 'sp' ? 'Spotify' : parts[0] === 'st' ? 'Strava' : 'your account', app = parts[1] === 'a';
+  document.getElementById('e').textContent = parts[0] === 'sp' ? '🎵' : parts[0] === 'st' ? '🏃' : '🔗';
+  if (P.get('error')) { document.getElementById('h').textContent = svc + ' was not linked'; document.getElementById('p').textContent = 'No worries, you can try again from the app.'; }
+  else document.getElementById('h').textContent = 'Linking ' + svc + '…';
+  var target = app ? 'ourlittleworld://localhost/link?' + q : './?' + q + '#walk';
+  document.getElementById('go').href = target;
+  if (!app) document.getElementById('s').textContent = '';
+  setTimeout(function () { location.replace(target); }, 250);
+})();
+</script>
+</body>
+</html>
