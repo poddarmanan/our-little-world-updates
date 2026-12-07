@@ -4334,6 +4334,82 @@ html.igf-on:not(.igf-cover) .app>:not(.igf):not(.toast):not(.toasts){transition:
 html.lite .shine,html.lite .shiny,html.lite .wcard.shine{animation:none!important}
 html.lite .fh,html.lite .twinkle{display:none!important}
 html.lite .app .av{animation:none!important}
+
+/* ===== v71: our own video player + a vlog editor you can steer (or let Auto-edit steer) ===== */
+.vp{position:relative;overflow:hidden;background:#0d0a0c;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;isolation:isolate}
+.vp video{width:100%;height:100%;display:block;object-fit:cover;background:#0d0a0c}
+.vp.rnd{border-radius:16px}
+.vp-43{aspect-ratio:4/3;width:100%}
+.vp-fill{position:absolute;inset:0}
+.vp-lb{max-width:100%;max-height:72vh;aspect-ratio:auto;border-radius:14px}
+.vp-lb video{object-fit:contain;max-height:72vh}
+.vp.full video{object-fit:contain}
+.vp::after{content:'';position:absolute;inset:auto 0 0 0;height:96px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .25s;pointer-events:none;z-index:1}
+.vp.on::after{opacity:1}
+.vp-big{position:absolute;z-index:2;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2b2228;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);transition:opacity .22s,scale .22s cubic-bezier(.2,.9,.25,1.2);padding:0}
+.vp-big svg{width:28px;height:28px;fill:currentColor}
+.vp.playing .vp-big{opacity:0;scale:.8;pointer-events:none}
+.vp.playing.on .vp-big{opacity:.92;scale:1;pointer-events:auto;background:rgba(20,14,18,.42);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vp-big:active{scale:.9}
+.vp-bar{position:absolute;z-index:2;left:8px;right:8px;bottom:6px;display:flex;align-items:center;gap:8px;padding:4px 6px;color:#fff;opacity:0;translate:0 6px;transition:opacity .22s,translate .22s cubic-bezier(.2,0,0,1);cursor:default}
+.vp.on .vp-bar{opacity:1;translate:0 0}
+.vp-tm{font:600 11.5px/1 var(--fu,system-ui);font-variant-numeric:tabular-nums;min-width:30px;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.vp-tr{--p:0;position:relative;flex:1;height:28px;cursor:pointer;touch-action:none}
+.vp-tr i{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
+.vp-tr i::after{content:'';position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(var(--p))}
+.vp-tr b{position:absolute;top:50%;left:calc(var(--p) * 100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:scale .15s}
+.vp-tr:active b{scale:1.3}
+.vp-ic{width:34px;height:34px;flex:none;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;border-radius:50%}
+.vp-ic svg{width:20px;height:20px;fill:currentColor}
+.vp-ic:active{background:rgba(255,255,255,.15)}
+.vp-spin{position:absolute;z-index:2;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:vpSpin .8s linear infinite}
+@keyframes vpSpin{to{rotate:360deg}}
+.vp-sk{position:absolute;z-index:2;top:50%;margin-top:-22px;padding:12px 16px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font:700 14px/1 var(--fu,system-ui);animation:vpSk .6s cubic-bezier(.2,0,0,1) both;pointer-events:none}
+.vp-sk.l{left:14%}.vp-sk.r{right:14%}
+@keyframes vpSk{0%{opacity:0;scale:.7}25%{opacity:1;scale:1}100%{opacity:0;scale:1.05}}
+.lb .vp{margin:0 auto}
+/* editor */
+.vl-row3{display:grid!important;grid-template-columns:1fr 1.25fr 1fr;gap:8px}
+.vl-row3 .btn{padding-left:8px;padding-right:8px;font-size:14px}
+.vl-edb.on{background:#fff!important;color:#3b2531!important;box-shadow:0 0 0 2px #ff8fb8!important}
+.vl-ed{display:flex;flex-direction:column;gap:10px;padding:12px;margin-top:2px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);animation:vlEd .3s cubic-bezier(.2,0,0,1) both}
+@keyframes vlEd{from{opacity:0;translate:0 10px}}
+.vl-ai{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:16px;text-align:left;color:#fff;background:linear-gradient(120deg,#ff5c93,#a45bff 55%,#4f7bff);background-size:180% 100%;box-shadow:0 10px 26px -12px rgba(164,91,255,.7);cursor:pointer;transition:background-position .6s,scale .14s}
+.vl-ai:hover{background-position:100% 0}.vl-ai:active{scale:.98}.vl-ai:disabled{opacity:.85}
+.vl-ai-ic{font-size:24px;flex:none}.vl-ai:disabled .vl-ai-ic{animation:vpSpin 1.4s linear infinite}
+.vl-ai b{display:block;font:700 15px/1.2 var(--fu)}.vl-ai small{display:block;font:500 12px/1.3 var(--fu);opacity:.85}
+.vl-why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.vl-why li{font:500 12.5px/1.35 var(--fu);color:#f3d6e2;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.06);animation:vlEd .3s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--i) * 60ms)}
+.vl-sec{font:700 10.5px/1 var(--fu);letter-spacing:.1em;text-transform:uppercase;color:rgba(243,214,226,.6);margin-top:4px}
+.vl-sec small{letter-spacing:0;text-transform:none;font-weight:500;opacity:.8;margin-left:4px}
+.vl-tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vl-sw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px 9px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.07);color:#f3d6e2;font:600 12.5px/1.2 var(--fu);text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+.vl-sw i{flex:none;position:relative;width:30px;height:18px;border-radius:9px;background:rgba(255,255,255,.2);transition:background-color .2s}
+.vl-sw i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:translate .2s cubic-bezier(.2,.9,.25,1.2)}
+.vl-sw.on{color:#fff;background:rgba(255,255,255,.12)}.vl-sw.on i{background:#ff5c93}.vl-sw.on i::after{translate:12px 0}
+.vl-looks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.vl-looks::-webkit-scrollbar{display:none}
+.vl-lk{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#f3d6e2;font:600 11.5px/1 var(--fu);padding:0;cursor:pointer}
+.vl-lk i{width:54px;height:54px;border-radius:14px;background:linear-gradient(160deg,#ffcf8a,#ff7aa8 45%,#6fc1ff 75%,#3a8f6a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);transition:box-shadow .2s,scale .2s}
+.vl-lk.on{color:#fff}.vl-lk.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(255,92,147,.6)}.vl-lk:active i{scale:.94}
+.vl-in{background:rgba(255,255,255,.08)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important;min-height:42px!important;font-size:15px!important}
+.vl-in::placeholder,.vl-sub::placeholder{color:rgba(243,214,226,.5)}
+.vl-clips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.vl-clips::-webkit-scrollbar{display:none}
+.vl-cl{flex:none;width:96px;display:flex;flex-direction:column;gap:5px;transition:opacity .2s}
+.vl-cl.off{opacity:.45}
+.vl-cl-th{position:relative;width:96px;height:128px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#1f2a24;cursor:pointer;transition:scale .14s}
+.vl-cl-th:active{scale:.95}
+.vl-cl-th img,.vl-cl-th video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.vl-cl.off .vl-cl-th img,.vl-cl.off .vl-cl-th video{filter:grayscale(1)}
+.vl-cl-th span{position:absolute;left:5px;bottom:5px;padding:2px 6px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font:600 10.5px/1.3 var(--fu)}
+.vl-sub{width:100%;border:0;border-radius:10px;padding:7px 8px;background:rgba(255,255,255,.08);color:#fff;font:500 12px/1.2 var(--fu);outline:none}
+.vl-sub:focus{box-shadow:inset 0 0 0 1.5px #ff8fb8}
+@media (prefers-reduced-motion:reduce){.vp-big,.vp-bar,.vl-ed,.vl-why li,.vp-sk{animation:none!important;transition:none!important}}
+
+/* v71b: with the editor open the preview stays pinned on top and the controls scroll beneath it */
+.vl.ed .vl-stage{flex:none;height:min(42vh,460px);transition:height .3s cubic-bezier(.2,0,0,1)}
+.vl.ed .vl-ctl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:24px;scrollbar-width:none}
+.vl.ed .vl-ctl::-webkit-scrollbar{display:none}
+.vl.ed .vl-note{display:none}
 </style>
 </head>
 <body>
@@ -4350,7 +4426,7 @@ const LS_CK = 'tm-diary-cookie', LS_PING = 'tm-diary-ping-';
 const LS_ME = 'tm-diary-me', LS_PREF = 'tm-diary-prefs', LS_DATA = 'tm-diary-v1';
 const DEF_PREFS = { walkSongs: false, homeStyle: 'Love note', lockPrivate: true, bwPhotos: false, accent: 'Strawberry', fx: 'Cute', intros: 'Always', ring: 'warm', bdrop: 'velvet', sound: true };
 const MAX_BYTES = 20 * 1024 * 1024, WALK_MAX = 280 * 1024 * 1024, WALK_SHRINK = 100 * 1024 * 1024, WALK_SEC = 600;
-const APP_VERSION = '1.9.2';
+const APP_VERSION = '1.9.3';
 const isObjX = x => x && typeof x === 'object' && !Array.isArray(x);
 const mergeDeep = (a, b) => { const o = { ...(a || {}) }; Object.keys(b || {}).forEach(k => { o[k] = isObjX(b[k]) && isObjX(o[k]) ? mergeDeep(o[k], b[k]) : b[k]; }); return o; };
 const MEDIA_RE = /^[al]:[A-Za-z0-9._-]{3,}$/;
@@ -4709,6 +4785,46 @@ function Slot({ text, seq, onDone }) {
 }
 
 /* photo lightbox: zooms out of the tapped polaroid, swipe sideways, drag down or Esc to close */
+// our own video player: big play button, drag-to-seek bar, double-tap ±5 s, mute, full screen; controls fade while playing
+function VPlayer({ src, cls, style, poster, rounded }) {
+  const vR = useRef(null), wR = useRef(null), hideT = useRef(0), tapT = useRef(0), bar = useRef(null), seekR = useRef(false);
+  const [s, setS] = useState({ play: false, t: 0, d: 0, mute: false, show: true, wait: false, skip: null, full: false });
+  const up = o => setS(x => ({ ...x, ...o }));
+  const ping = () => { clearTimeout(hideT.current); up({ show: true }); hideT.current = setTimeout(() => { const v = vR.current; if (v && !v.paused && !seekR.current) up({ show: false }); }, 2300); };
+  useEffect(() => { const v = vR.current; if (!v) return; let raf = 0;
+    const loop = () => { if (!seekR.current && bar.current && v.duration) bar.current.style.setProperty('--p', (v.currentTime / v.duration).toFixed(4)); raf = requestAnimationFrame(loop); };
+    const on = { play: () => { up({ play: true }); ping(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }, pause: () => { up({ play: false, show: true }); cancelAnimationFrame(raf); },
+      loadedmetadata: () => up({ d: v.duration || 0 }), durationchange: () => up({ d: isFinite(v.duration) ? v.duration : 0 }), waiting: () => up({ wait: true }), playing: () => up({ wait: false }), canplay: () => up({ wait: false }),
+      ended: () => { up({ play: false, show: true }); if (bar.current) bar.current.style.setProperty('--p', 1); }, timeupdate: () => up({ t: v.currentTime }) };
+    Object.entries(on).forEach(([k, f]) => v.addEventListener(k, f));
+    const fs = () => up({ full: document.fullscreenElement === wR.current }); document.addEventListener('fullscreenchange', fs);
+    return () => { cancelAnimationFrame(raf); clearTimeout(hideT.current); Object.entries(on).forEach(([k, f]) => v.removeEventListener(k, f)); document.removeEventListener('fullscreenchange', fs); try { v.pause(); } catch (e) {} };
+  }, [src]);
+  const toggle = () => { const v = vR.current; if (!v) return; tick(); if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  const skip = dir => { const v = vR.current; if (!v || !v.duration) return; v.currentTime = Math.max(0, Math.min(v.duration - .05, v.currentTime + dir * 5)); tick(); up({ skip: { dir, k: Date.now() } }); ping(); };
+  const tapStage = e => { if (e.target.closest('.vp-bar,.vp-big')) return; const r = wR.current.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, now = Date.now();
+    if (now - tapT.current < 280) { clearTimeout(hideT.current); tapT.current = 0; if (x < .35) return skip(-1); if (x > .65) return skip(1); return toggle(); }
+    tapT.current = now; setTimeout(() => { if (tapT.current === now) { if (!s.play) toggle(); else if (s.show) up({ show: false }); else ping(); } }, 290); };
+  const seekAt = e => { const v = vR.current, b = bar.current; if (!v || !b || !v.duration) return; const r = b.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); b.style.setProperty('--p', f.toFixed(4)); v.currentTime = f * v.duration; up({ t: f * v.duration }); };
+  const down = e => { e.stopPropagation(); seekR.current = true; e.currentTarget.setPointerCapture && e.currentTarget.setPointerCapture(e.pointerId); seekAt(e); ping(); };
+  const move = e => { if (seekR.current) seekAt(e); };
+  const upP = () => { seekR.current = false; ping(); };
+  const full = e => { e.stopPropagation(); tick(); const el = wR.current; try { if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); else if (vR.current.webkitEnterFullscreen) vR.current.webkitEnterFullscreen(); } catch (er) {} };
+  const mute = e => { e.stopPropagation(); tick(); const v = vR.current; v.muted = !v.muted; up({ mute: v.muted }); ping(); };
+  return html`<div ref=${wR} class=${'vp' + (s.show || !s.play ? ' on' : '') + (s.play ? ' playing' : '') + (s.full ? ' full' : '') + (rounded ? ' rnd' : '') + (cls ? ' ' + cls : '')} style=${style || ''} onClick=${tapStage}>
+    <video ref=${vR} src=${src} poster=${poster || null} playsinline preload="metadata"></video>
+    ${s.wait && s.play ? html`<span class="vp-spin" aria-hidden="true"></span>` : null}
+    ${s.skip ? html`<span key=${s.skip.k} class=${'vp-sk ' + (s.skip.dir < 0 ? 'l' : 'r')} aria-hidden="true">${s.skip.dir < 0 ? '« 5s' : '5s »'}</span>` : null}
+    <button class="vp-big" aria-label=${s.play ? 'Pause' : 'Play'} onClick=${e => { e.stopPropagation(); toggle(); ping(); }}>${s.play ? html`<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>` : html`<svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>`}</button>
+    <div class="vp-bar" onClick=${e => e.stopPropagation()}>
+      <span class="vp-tm">${durTxt(s.t)}</span>
+      <div class="vp-tr" ref=${bar} role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax=${Math.round(s.d)} aria-valuenow=${Math.round(s.t)} onPointerDown=${down} onPointerMove=${move} onPointerUp=${upP} onPointerCancel=${upP}><i></i><b></b></div>
+      <span class="vp-tm">${s.d ? durTxt(s.d) : '–:––'}</span>
+      <button class="vp-ic" aria-label=${s.mute ? 'Unmute' : 'Mute'} onClick=${mute}>${s.mute ? html`<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>` : html`<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}</button>
+      <button class="vp-ic" aria-label=${s.full ? 'Exit full screen' : 'Full screen'} onClick=${full}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${s.full ? html`<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>` : html`<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>`}</svg></button>
+    </div>
+  </div>`;
+}
 const memThumb = (m, extra) => m.vid ? html`<video src=${m.url + '#t=0.6'} muted playsInline preload="metadata" ...${extra || {}}></video>` : html`<img src=${m.thumb || m.url} alt="" loading="lazy" decoding="async" draggable="false" ...${extra || {}} />`;
 function Lightbox({ items, index, from, onClose }) {
   const pg = useRef(), wrap = useRef(), drag = useRef(null), [i, setI] = useState(index);
@@ -4728,7 +4844,7 @@ function Lightbox({ items, index, from, onClose }) {
     <div ref=${wrap} style="flex:1;display:flex;touch-action:pan-x" onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${up}>
       <div class="pager" ref=${pg} onScroll=${onScroll} style="flex:1">
         ${items.map((p, k) => Math.abs(k - i) > 2 ? html`<div class="pg" key=${p.id}></div>` : html`<div class="pg" key=${p.id}><figure class=${k === index && from ? 'zoomin' : ''} style=${k === index && from ? '--fx:' + from.x + 'px;--fy:' + from.y + 'px;--fs:' + from.s + ';--fr:' + from.r + 'deg' : ''}>
-          ${p.vid ? html`<video src=${p.url} controls playsinline preload="metadata" style="max-width:100%;max-height:70vh;border-radius:12px;background:#111;display:block"></video>` : html`<img src=${p.url} alt=${p.caption} style=${'filter:' + p.filter + (p.thumb ? ';background:center/cover url("' + p.thumb + '")' : '')} decoding="async" />`}
+          ${p.vid ? html`<${VPlayer} src=${p.url} rounded=${1} cls="vp-lb" />` : html`<img src=${p.url} alt=${p.caption} style=${'filter:' + p.filter + (p.thumb ? ';background:center/cover url("' + p.thumb + '")' : '')} decoding="async" />`}
           <figcaption class="row" style="gap:8px;justify-content:space-between"><span class="cv" style="font-size:24px;color:#4a2c3a">${p.caption}</span><span style="font-size:13px;color:#8a6a78;font-weight:700">${p.date}</span></figcaption>
         </figure></div>`)}
       </div>
@@ -6157,7 +6273,7 @@ class App extends Component {
             <button class=${!W.together ? 'on' : ''} onClick=${() => this.setW({ together: false })}>📍📍 Apart</button>
           </div>
           <div class="phone rv pop"><div class="stage">
-            ${W.url ? ((W.items || [])[0] || {}).k === 'p' ? html`<img key=${W.url} src=${W.url} alt="" style="width:100%;height:100%;object-fit:cover" />` : html`<video key=${W.url} src=${W.url} controls playsinline style="object-fit:cover;background:#1f2a24"></video>`
+            ${W.url ? ((W.items || [])[0] || {}).k === 'p' ? html`<img key=${W.url} src=${W.url} alt="" style="width:100%;height:100%;object-fit:cover" />` : html`<${VPlayer} key=${W.url} src=${W.url} cls="vp-fill" />`
               : html`<div class="idle" style="color:#fff;background:linear-gradient(160deg,#7fd3ff,#2fbf8f)">
                 <span class="float" style="font-size:54px;line-height:1;display:inline-block;align-self:flex-start">🌤️</span>
                 <span class="fr" style="font-size:24px;font-weight:700;line-height:1.1">Shoes on.<br />Camera on.</span>
@@ -6191,7 +6307,7 @@ class App extends Component {
             : html`<div class="wk-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px">
               ${ws.length > 2 ? html`<button class="txt wk-stackup" onClick=${() => { tick(); this.setState(z => { const o = { ...(z.wkOpen || {}) }; delete o[k]; return { wkOpen: o }; }); }}>↩ stack them</button>` : null}
               ${ws.map(w => html`<figure key=${w.id} style="margin:0;display:flex;flex-direction:column;gap:6px">
-                ${w.kind === 'p' ? html`<img src=${S.url(w.media)} alt=${w.caption || 'walk photo'} loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;background:#1f2a24;display:block;border-radius:16px" />` : html`<video src=${S.url(w.media)} controls playsinline preload="metadata" style="width:100%;aspect-ratio:4/3;object-fit:cover;background:#1f2a24;display:block;border-radius:16px"></video>`}
+                ${w.kind === 'p' ? html`<img src=${S.url(w.media)} alt=${w.caption || 'walk photo'} loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;background:#1f2a24;display:block;border-radius:16px" />` : html`<${VPlayer} src=${S.url(w.media)} rounded=${1} cls="vp-43" />`}
                 <figcaption class="row" style="font-size:13px;gap:6px;flex-wrap:nowrap"><b>${w.author}</b><span style="color:var(--mut);margin-right:auto">${w.caption}</span>${w.author === me ? html`<button class="x del3d" aria-label="Delete this clip" onClick=${ev => zap(ev, () => { S.delMedia(w.media); S.del('walks', w.id); })}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M7 7l1 12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : null}</figcaption>
               </figure>`)}
             </div>`}</div>`; })}
@@ -8956,6 +9072,8 @@ const VW = 720, VH = 1280, VINK = '#4a2c3a', STK = ['#fff7c2', '#ffe0ec', '#d9f7
 const c01 = x => Math.max(0, Math.min(1, x));
 const eo = x => 1 - Math.pow(1 - c01(x), 3);
 const popE = x => { x = c01(x); return 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2); };
+const VL_DEF = { intro: 1, names: 1, lines: 1, caps: 1, subs: 1, broll: 1, zoom: 1, coffee: 1, split: 1, outro: 1, look: 'none', title: '', bye: '', skip: {}, sub: {} };
+const VL_LOOKS = { none: ['Natural', 'none'], warm: ['Warm', 'sepia(.18) saturate(1.25) brightness(1.04)'], film: ['Film', 'contrast(1.08) saturate(.82) sepia(.14)'], vivid: ['Vivid', 'saturate(1.45) contrast(1.06) brightness(1.05)'], soft: ['Soft', 'brightness(1.08) saturate(1.08) contrast(.9)'], bw: ['B&W', 'grayscale(1) contrast(1.12)'] };
 // where people are talking in a clip: energy per 100 ms, an adaptive threshold, small gaps bridged, padded so cuts land in quiet
 async function talkRuns(blob) {
   try {
@@ -8974,7 +9092,7 @@ async function talkRuns(blob) {
   } catch (e) { return null; }
 }
 // the pieces of one clip to use, in order. never starts or ends inside a talking stretch.
-function clipCuts(c, mode) {
+function clipCuts(c, mode, broll) {
   if (c.ph) return [[0, 3.2]];
   const T = c.dur;
   if (mode === 'full') return [[0, T]];
@@ -8983,33 +9101,35 @@ function clipCuts(c, mode) {
     const out = talk.map(r => r.slice()), gaps = [];
     let prev = 0; talk.forEach(([a, b]) => { gaps.push([prev, a]); prev = b; }); gaps.push([prev, T]);
     const g = gaps.filter(([a, b]) => b - a >= 7).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]))[0];
-    if (g) { const mid = (g[0] + g[1]) / 2; out.push([mid - 1.6, mid + 1.6]); }
+    if (g && broll !== 0) { const mid = (g[0] + g[1]) / 2; out.push([mid - 1.6, mid + 1.6]); }
     return out.sort((x, y) => x[0] - y[0]);
   }
   const n = Math.max(1, Math.min(4, Math.round(T / 9))), sd = Math.max(2.4, Math.min(5, T / n * .7));
   if (T <= sd + .3) return [[0, T]];
   return Array.from({ length: n }, (_, i) => { const from = n === 1 ? Math.max(0, Math.min(T - sd, T * .15)) : (T - sd) * i / (n - 1); return [from, from + sd]; });
 }
-function vlogPlan(clips, m, mode) {
-  const segs = []; let t = 0, li = 1; const add = o => { segs.push({ ...o, t0: t }); t += o.dur; }, line = () => m.lines[(li++) % m.lines.length];
-  add({ k: 'intro', dur: 3 });
+function vlogPlan(clips0, m, mode, o) {
+  o = { ...VL_DEF, ...(o || {}) }; const clips = clips0.filter(c => !(o.skip || {})[c.w.id]);
+  const segs = []; let t = 0, li = 1; const add = x => { segs.push({ ...x, t0: t }); t += x.dur; }, line = () => m.lines[(li++) % m.lines.length];
+  if (o.intro) add({ k: 'intro', dur: 3 });
   const vids = clips.filter(c => !c.ph), au = [...new Set(vids.map(c => c.w.author))];
-  if (m.split && au.length > 1) { const a = vids.find(c => c.w.author === au[0]), b = vids.find(c => c.w.author === au[1]); add({ k: 'split', dur: 3.8, a, b, fa: Math.max(0, Math.min(a.dur - 3.8, a.dur * .2)), fb: Math.max(0, Math.min(b.dur - 3.8, b.dur * .2)), line: line() }); }
+  if (o.split && m.split && au.length > 1) { const a = vids.find(c => c.w.author === au[0]), b = vids.find(c => c.w.author === au[1]); add({ k: 'split', dur: 3.8, a, b, fa: Math.max(0, Math.min(a.dur - 3.8, a.dur * .2)), fb: Math.max(0, Math.min(b.dur - 3.8, b.dur * .2)), line: line() }); }
   let si = 0;
   clips.forEach((c, ci) => {
     // each cut is played straight through; long ones are split into back-to-back pieces only so the stickers can change
-    const pieces = clipCuts(c, mode).flatMap(([a, b]) => { const L = Math.max(.6, Math.min(c.dur, b) - Math.max(0, a)), k = Math.max(1, Math.ceil(L / 9)); return Array.from({ length: k }, (_, j) => [Math.max(0, a) + L * j / k, L / k]); });
+    const pieces = clipCuts(c, mode, o.broll ? 1 : 0).flatMap(([a, b]) => { const L = Math.max(.6, Math.min(c.dur, b) - Math.max(0, a)), k = Math.max(1, Math.ceil(L / 9)); return Array.from({ length: k }, (_, j) => [Math.max(0, a) + L * j / k, L / k]); });
     pieces.forEach(([from, dur], i) => {
       const ov = { rot: si % 2 ? 3 : -3, bg: STK[si % STK.length] };
-      if (i === 0 && !c.ph) ov.name = 1;
-      if (i === pieces.length - 1 && c.w.caption) ov.cap = c.w.caption; else if (i % 2 === 1 || (pieces.length === 1 && !c.ph)) ov.line = line();
-      add({ k: 'clip', c, from, dur, zoom: si % 2, ov }); si++;
+      if (i === 0 && !c.ph && o.names) ov.name = 1;
+      if (i === pieces.length - 1 && c.w.caption && o.caps) ov.cap = c.w.caption; else if (o.lines && (i % 2 === 1 || (pieces.length === 1 && !c.ph))) ov.line = line();
+      const sb = o.subs && (o.sub || {})[c.w.id]; if (sb) ov.sub = sb;
+      add({ k: 'clip', c, from, dur, zoom: o.zoom ? si % 2 : -1, ov }); si++;
     });
   });
   if (m.strava && vids.length) { const c = vids.slice().sort((a, b) => b.dur - a.dur)[0]; add({ k: 'stats', dur: 4.8, c, from: Math.max(0, c.dur * .5 - 2.4), pts: routeFit(m.strava.poly, VW - 180, 360, 34), line: line() }); }
-  if (m.cof.length) add({ k: 'coffee', dur: 3 });
-  add({ k: 'outro', dur: 3.6 });
-  return { segs, total: t, song: m.songs.length ? { t0: 3.3, dur: 3.8 } : null };
+  if (m.cof.length && o.coffee) add({ k: 'coffee', dur: 3 });
+  if (o.outro || !segs.length) add({ k: 'outro', dur: 3.6 });
+  return { segs, total: t, o, song: m.songs.length ? { t0: 3.3, dur: 3.8 } : null };
 }
 function rrect(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function fitT(c, t, w) { t = String(t || ''); if (c.measureText(t).width <= w) return t; while (t.length > 1 && c.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
@@ -9030,6 +9150,27 @@ function nameChip(c, name, time, x, y, a) {
   c.fillStyle = avOf(name); c.beginPath(); c.arc(x + 33, y + 32, 22, 0, 7); c.fill();
   c.fillStyle = '#fff'; c.font = '700 25px Fraunces, Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(name[0], x + 33, y + 34);
   c.fillStyle = VINK; c.font = '800 30px Figtree, system-ui, sans-serif'; c.textAlign = 'left'; c.fillText(label, x + 66, y + 34); c.restore();
+}
+// subtitles you type for a clip: a calm white line low on the screen, like real captions
+function subBar(c, txt, a) {
+  if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = '700 40px Figtree, system-ui, sans-serif'; const lines = wrapT(c, txt, VW - 140).slice(0, 3), lh = 52, h = lines.length * lh + 28, y = VH - 120 - h;
+  const w = Math.min(VW - 80, Math.max(...lines.map(l => c.measureText(l).width)) + 56);
+  c.fillStyle = 'rgba(10,6,10,.62)'; rrect(c, (VW - w) / 2, y, w, h, 22); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'top';
+  lines.forEach((l, i) => c.fillText(l, VW / 2, y + 16 + i * lh)); c.restore();
+}
+// look at a clip the way an editor would: brightness, sharpness, shake and how much of it is talking
+async function vlSense(cl) {
+  const cv = document.createElement('canvas'); cv.width = 36; cv.height = 64; const x = cv.getContext('2d', { willReadFrequently: true });
+  const read = src => { x.drawImage(src, 0, 0, 36, 64); const d = x.getImageData(0, 0, 36, 64).data, g = new Float32Array(36 * 64); let sum = 0;
+    for (let i = 0; i < g.length; i++) { g[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; sum += g[i]; }
+    let lap = 0; for (let yy = 1; yy < 63; yy++) for (let xx = 1; xx < 35; xx++) { const k = yy * 36 + xx, l = 4 * g[k] - g[k - 1] - g[k + 1] - g[k - 36] - g[k + 36]; lap += l * l; }
+    return { g, lum: sum / g.length, sharp: lap / (34 * 62) }; };
+  if (cl.ph) { const r = read(cl.v); return { lum: r.lum, sharp: r.sharp, shake: 0, talk: 0 }; }
+  const v = cl.v, n = Math.max(3, Math.min(6, Math.round(cl.dur / 5))), out = [];
+  for (let i = 0; i < n; i++) { const t = cl.dur * (i + .5) / n; await new Promise(ok => { const f = () => { v.removeEventListener('seeked', f); ok(); }; v.addEventListener('seeked', f); v.currentTime = Math.min(cl.dur - .05, t); setTimeout(ok, 900); }); try { out.push(read(v)); } catch (e) {} }
+  let shake = 0; for (let i = 1; i < out.length; i++) { let df = 0; for (let k = 0; k < out[i].g.length; k++) df += Math.abs(out[i].g[k] - out[i - 1].g[k]); shake += df / out[i].g.length; }
+  const tk = (cl.talk || []).reduce((a, [p0, p1]) => a + (p1 - p0), 0);
+  return { lum: out.reduce((a, r) => a + r.lum, 0) / (out.length || 1), sharp: out.reduce((a, r) => a + r.sharp, 0) / (out.length || 1), shake: out.length > 1 ? shake / (out.length - 1) : 0, talk: cl.dur ? tk / cl.dur : 0 };
 }
 function captionBox(c, txt, p) {
   c.save(); c.font = '700 60px Caveat, cursive'; const lines = wrapT(c, txt, VW - 150), lh = 64, h = lines.length * lh + 44, y = VH - 250 - h;
@@ -9059,17 +9200,19 @@ function vlogDraw(c, P, t, m, A) {
     c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 10; c.lineCap = 'round'; c.setLineDash([2, 26]); c.lineDashOffset = -lt * 40; c.beginPath(); c.moveTo(90, 1280); c.bezierCurveTo(240, 1160, 320, 1090, 480, 990); c.stroke(); c.setLineDash([]);
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const a2 = eo((lt - .45) / .5); c.globalAlpha = a2; c.fillStyle = '#fff'; c.font = '700 66px Caveat, cursive'; c.shadowColor = 'rgba(20,90,70,.3)'; c.shadowBlur = 14; c.fillText('Tyara & Manan', VW / 2, 510 - (1 - a2) * 24); c.shadowColor = 'transparent'; c.globalAlpha = 1;
-    const a1 = popE((lt - .15) / .6); if (a1 > .01) { c.save(); c.translate(VW / 2, 640); c.scale(a1, a1); c.font = '700 148px Fraunces, Georgia, serif'; c.shadowColor = 'rgba(20,90,70,.35)'; c.shadowBlur = 26; c.shadowOffsetY = 8; c.fillStyle = '#fff'; c.fillText('walk #' + m.n, 0, 0); c.restore(); }
+    const a1 = popE((lt - .15) / .6); if (a1 > .01) { c.save(); c.translate(VW / 2, 640); c.scale(a1, a1); c.font = '700 148px Fraunces, Georgia, serif'; c.shadowColor = 'rgba(20,90,70,.35)'; c.shadowBlur = 26; c.shadowOffsetY = 8; c.fillStyle = '#fff'; const ttl = (P.o && P.o.title) || 'walk #' + m.n; c.font = '700 ' + (ttl.length > 9 ? Math.max(64, Math.round(148 * 9 / ttl.length)) : 148) + 'px Fraunces, Georgia, serif'; c.fillText(ttl, 0, 0); c.restore(); }
     c.globalAlpha = a2; c.font = '800 36px Figtree, system-ui, sans-serif'; c.fillStyle = 'rgba(255,255,255,.96)'; c.fillText(m.dateL, VW / 2, 760 + (1 - a2) * 20); c.globalAlpha = 1;
     c.font = '92px sans-serif'; c.fillText('👟', VW / 2 + Math.sin(lt * 7) * 10, 880 - Math.abs(Math.sin(lt * 5)) * 26);
     if (lt > .9) sticker(c, m.lines[0], VW / 2, 1020, { s: popE((lt - .9) / .5), rot: -3, bg: '#fff7c2' });
   } else if (s.k === 'clip') {
     const v = s.c.v; c.fillStyle = '#1f2a24'; c.fillRect(0, 0, VW, VH);
-    if (s.c.ph || v.readyState >= 2) vcover(c, v, 0, 0, VW, VH, s.zoom ? 1.16 - .12 * p : 1.04 + .12 * p, s.zoom ? .3 * (p - .5) : 0);
-    shadeV(c); const w = s.c.w;
+    const lk = P.o && VL_LOOKS[P.o.look]; if (lk && lk[1] !== 'none') c.filter = lk[1];
+    if (s.c.ph || v.readyState >= 2) vcover(c, v, 0, 0, VW, VH, s.zoom === -1 ? 1.02 : s.zoom ? 1.16 - .12 * p : 1.04 + .12 * p, s.zoom === 1 ? .3 * (p - .5) : 0);
+    c.filter = 'none'; shadeV(c); const w = s.c.w;
     if (s.ov.name) nameChip(c, w.author, clockT(w.at), 36, 96, eo(lt / .45));
     if (s.ov.line) sticker(c, s.ov.line, VW / 2, VH * .64, { s: popE((lt - .3) / .5), rot: s.ov.rot, bg: s.ov.bg });
     if (s.ov.cap) captionBox(c, s.ov.cap, (lt - .25) / Math.max(.6, s.dur - .7));
+    if (s.ov.sub) subBar(c, s.ov.sub, Math.min(eo(lt / .3), eo((s.dur - lt) / .3)));
   } else if (s.k === 'split') {
     c.fillStyle = '#fff6f9'; c.fillRect(0, 0, VW, VH);
     const g = 12, h = (VH - g) / 2, sl = eo(lt / .55);
@@ -9124,7 +9267,7 @@ function vlogDraw(c, P, t, m, A) {
     let yy = items.length ? pillRow(c, items, 530, lt) + 10 : 560;
     const b = eo((lt - .6) / .5); c.globalAlpha = b;
     if (m.songs.length) { c.font = '800 24px Figtree, system-ui, sans-serif'; c.fillStyle = '#1aa34a'; c.fillText('🎵 WALK SOUNDTRACK', VW / 2, yy + 20); m.songs.slice(0, 3).forEach((sg, i) => { c.font = '700 32px Fraunces, Georgia, serif'; c.fillStyle = VINK; c.fillText(fitT(c, sg.n + ' — ' + sg.a, VW - 140), VW / 2, yy + 70 + i * 48); }); yy += 70 + Math.min(3, m.songs.length) * 48; }
-    c.font = '700 62px Caveat, cursive'; c.fillStyle = '#7b4bb8'; c.fillText(m.bye, VW / 2, Math.max(yy + 60, 900));
+    c.font = '700 62px Caveat, cursive'; c.fillStyle = '#7b4bb8'; c.fillText((P.o && P.o.bye) || m.bye, VW / 2, Math.max(yy + 60, 900));
     c.font = '700 36px Fraunces, Georgia, serif'; c.fillStyle = '#e0457b'; c.fillText('T ♥ M', VW / 2, 1130); c.font = '800 22px Figtree, system-ui, sans-serif'; c.fillStyle = '#9a6a8a'; c.fillText('OUR LITTLE WORLD', VW / 2, 1176); c.globalAlpha = 1;
   }
   if (P.song && t >= P.song.t0 && t < P.song.t0 + P.song.dur) {
@@ -9175,9 +9318,10 @@ function lofiTrack(ac, out, dur, vol) {
   return { stop: () => { try { master.gain.cancelScheduledValues(ac.currentTime); master.gain.setValueAtTime(0, ac.currentTime); master.disconnect(); } catch (e) {} } };
 }
 function VlogPlayer({ walks, meta, S, onClose, onSave }) {
-  const tr0 = lsGet('olw-vl-track', 'mix'), md0 = lsGet('olw-vl-mode', 'hl');
-  const cvR = useRef(null), barR = useRef(null), R = useRef({ clips: [], urls: [], track: tr0, mode: md0 });
-  const [ui, setUi] = useState({ st: 'load', play: false, rec: false, recP: 0, out: null, err: '', track: tr0, mode: md0, file: '' });
+  const tr0 = lsGet('olw-vl-track', 'mix'), md0 = lsGet('olw-vl-mode', 'hl'), oKey = 'olw-vl-o-' + meta.day;
+  const o0 = { ...VL_DEF, ...lsGet('olw-vl-o-def', {}), ...lsGet(oKey, {}) };
+  const cvR = useRef(null), barR = useRef(null), R = useRef({ clips: [], urls: [], track: tr0, mode: md0, o: o0 });
+  const [ui, setUi] = useState({ st: 'load', play: false, rec: false, recP: 0, out: null, err: '', track: tr0, mode: md0, file: '', o: o0, ed: false, ai: null, aiP: '' });
   const up = o => setUi(x => ({ ...x, ...o }));
   const draw = t => { const r = R.current, c = cvR.current && cvR.current.getContext('2d'); if (c && r.plan) vlogDraw(c, r.plan, t, meta, r); };
   const halt = () => { const r = R.current; cancelAnimationFrame(r.raf); r.playing = false; r.clips.forEach(c => { try { c.v.pause(); } catch (e) {} }); if (r.music) { r.music.stop(); r.music = null; } if (r.songEl) r.songEl.pause(); };
@@ -9191,12 +9335,12 @@ function VlogPlayer({ walks, meta, S, onClose, onSave }) {
         try {
           let blob = null;
           if (!/^(blob|data):/.test(u)) { blob = await (await fetch(u)).blob(); u = URL.createObjectURL(blob); r.urls.push(u); }
-          if (w.kind === 'p') { const bm = await createImageBitmap(blob || await (await fetch(u)).blob()); r.clips.push({ w, v: bm, dur: 3.2, ph: true }); continue; }
+          if (w.kind === 'p') { const bm = await createImageBitmap(blob || await (await fetch(u)).blob()); r.clips.push({ w, v: bm, dur: 3.2, ph: true, u }); continue; }
           const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = u;
           await new Promise(ok => { v.onloadeddata = ok; v.onerror = ok; setTimeout(ok, 9000); });
           if (v.error || v.readyState < 1) continue;
           let du = v.duration; if (!isFinite(du) || !du) { v.currentTime = 1e6; await new Promise(ok => { v.ondurationchange = ok; setTimeout(ok, 1500); }); du = isFinite(v.duration) && v.duration ? v.duration : 8; v.currentTime = 0; }
-          const cl = { w, v, dur: Math.max(.6, du) }; r.clips.push(cl);
+          const cl = { w, v, dur: Math.max(.6, du), u }; r.clips.push(cl);
           try { cl.talk = await talkRuns(blob || await (await fetch(u)).blob()); } catch (e) { cl.talk = null; }
         } catch (e) {}
       }
@@ -9204,7 +9348,7 @@ function VlogPlayer({ walks, meta, S, onClose, onSave }) {
       if (sg && sg.art && !dead) { try { const b = await (await fetch(sg.art)).blob(); r.art = await createImageBitmap(b); } catch (e) {} }
       if (dead) return;
       if (!r.clips.length) return up({ st: 'err', err: "Couldn't load the clips for this walk 😢" });
-      r.plan = vlogPlan(r.clips, meta, r.mode); up({ st: 'ready', dur: r.plan.total }); draw(1.7);
+      r.plan = vlogPlan(r.clips, meta, r.mode, r.o); up({ st: 'ready', dur: r.plan.total }); draw(Math.min(1.7, r.plan.total / 2));
     })();
     return () => { dead = true; halt(); r.urls.forEach(u => URL.revokeObjectURL(u)); r.clips.forEach(c => { try { c.v.removeAttribute('src'); c.v.load(); } catch (e) {} }); if (r.ac) r.ac.close().catch(() => {}); if (r.songUrl) URL.revokeObjectURL(r.songUrl); };
   }, []);
@@ -9237,11 +9381,34 @@ function VlogPlayer({ walks, meta, S, onClose, onSave }) {
   };
   const rec = () => { if (!window.MediaRecorder || !cvR.current.captureStream) return up({ err: "This phone can't save videos from here yet 😢" }); tick(); play(true); };
   const setTrack = k => { tick(); R.current.track = k; if (k !== 'file') lsSet('olw-vl-track', k); up({ track: k }); if (R.current.playing && !ui.rec) play(false); };
-  const setMode = k => { const r = R.current; if (r.mode === k || ui.rec) return; tick(); halt(); r.mode = k; lsSet('olw-vl-mode', k); r.plan = vlogPlan(r.clips, meta, k); up({ mode: k, play: false, out: null, dur: r.plan.total }); draw(1.7); if (barR.current) barR.current.style.transform = 'scaleX(0)'; };
+  const setMode = k => { const r = R.current; if (r.mode === k || ui.rec) return; tick(); halt(); r.mode = k; lsSet('olw-vl-mode', k); r.plan = vlogPlan(r.clips, meta, k, r.o); up({ mode: k, play: false, out: null, dur: r.plan.total }); draw(1.7); if (barR.current) barR.current.style.transform = 'scaleX(0)'; };
+  // every change re-cuts the vlog straight away; settings are remembered per walk, "Use for every walk" makes them the default
+  const setO = (patch, quiet) => { const r = R.current; if (ui.rec) return; if (!quiet) tick(); halt(); r.o = { ...r.o, ...patch }; lsSet(oKey, r.o); r.plan = vlogPlan(r.clips, meta, r.mode, r.o); up({ o: r.o, play: false, out: null, dur: r.plan.total }); if (barR.current) barR.current.style.transform = 'scaleX(0)'; draw(Math.min(1.7, r.plan.total / 2)); };
+  const autoEdit = async () => {
+    const r = R.current; if (ui.rec || ui.aiP) return; tick(); halt(); up({ play: false, ai: null });
+    const facts = [];
+    for (const [i, cl] of r.clips.entries()) { up({ aiP: 'Looking at ' + (cl.ph ? 'photo' : 'clip') + ' ' + (i + 1) + ' of ' + r.clips.length + '…' }); cl.sense = cl.sense || await vlSense(cl).catch(() => null); facts.push(cl.sense); }
+    const vids = r.clips.filter(c => !c.ph && c.sense), why = [], skip = {};
+    // drop clips that are too dark or too blurry to enjoy (never all of them)
+    const bad = r.clips.filter(c => c.sense && (c.sense.lum < 30 || (c.sense.sharp < 18 && c.dur < 4)));
+    if (bad.length && bad.length < r.clips.length) { bad.forEach(c => { skip[c.w.id] = true; }); why.push('🙈 left out ' + bad.length + (bad.length > 1 ? ' clips that were' : ' clip that was') + ' too dark or blurry'); }
+    const tot = vids.reduce((a, c) => a + c.dur, 0), talk = vids.reduce((a, c) => a + c.sense.talk * c.dur, 0), tr = tot ? talk / tot : 0;
+    const mode = tr > .55 && tot < 180 ? 'full' : 'hl'; why.push(mode === 'full' ? '🎞️ full walk: you were talking most of the time' : '✂️ highlights: kept every conversation' + (tr < .15 ? ' and the prettiest bits' : ''));
+    const shaky = vids.length && vids.reduce((a, c) => a + c.sense.shake, 0) / vids.length > 22; if (shaky) why.push('🫨 no zoom: the footage is already moving a lot');
+    const lines = tr < .3; why.push(lines ? '💬 fun stickers on, there is room for them' : '🤫 fun stickers off, so they don\'t cover your faces while you talk');
+    const lum = facts.filter(Boolean).reduce((a, f) => a + f.lum, 0) / (facts.filter(Boolean).length || 1), hr = new Date(meta.at).getHours();
+    const look = lum < 75 ? 'vivid' : hr >= 16 && hr < 20 ? 'warm' : lum > 175 ? 'film' : 'soft'; why.push('🎨 ' + VL_LOOKS[look][0].toLowerCase() + ' look: ' + (lum < 75 ? 'brightens a dim walk' : hr >= 16 && hr < 20 ? 'golden-hour light' : lum > 175 ? 'tames a very bright day' : 'gentle and clean'));
+    const title = (hr < 11 ? 'morning walk' : hr < 16 ? 'afternoon stroll' : hr < 20 ? 'golden hour' : 'night walk') + ' #' + meta.n;
+    const bye = meta.together ? 'same time tomorrow? 💞' : 'apart, but together 💞';
+    const track = tr > .2 ? 'mix' : 'lofi'; why.push(track === 'mix' ? '🎤 your voices with a soft beat' : '🎹 a lofi beat, there is little talking');
+    r.track = track; lsSet('olw-vl-track', track); r.mode = mode; lsSet('olw-vl-mode', mode);
+    setO({ skip, zoom: shaky ? 0 : 1, lines: lines ? 1 : 0, broll: 1, look, title, bye, names: 1, caps: 1, subs: 1, intro: 1, outro: 1 }, true);
+    up({ aiP: '', ai: why, mode, track }); tick();
+  };
   const pickSong = e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; const r = R.current; halt(); if (r.songUrl) URL.revokeObjectURL(r.songUrl); r.songUrl = URL.createObjectURL(f); r.songEl = new Audio(r.songUrl); r.songNode = null; r.track = 'file'; up({ track: 'file', file: f.name.replace(/\.[^.]+$/, ''), play: false }); };
   const tap = () => { if (ui.st !== 'ready' || ui.rec) return; if (ui.play) { halt(); up({ play: false }); } else play(false); };
   const sg = meta.songs[0];
-  return html`<div class="vl" role="dialog" aria-modal="true" aria-label=${'Walk ' + meta.n + ' vlog'}>
+  return html`<div class=${'vl' + (ui.ed && !ui.out ? ' ed' : '')} role="dialog" aria-modal="true" aria-label=${'Walk ' + meta.n + ' vlog'}>
     <div class="vl-hd"><button class="vl-x" aria-label="Close" onClick=${() => { halt(); onClose(); }}>×</button>
       <div class="vl-ttl"><b>🎬 Walk #${meta.n} vlog</b><small>${ui.mode === 'full' ? 'full walk' : 'auto-edited'} · ${meta.dateL}</small></div>
       <span class="vl-tags">${meta.strava ? html`<i class="t-st">🏃 ${meta.strava.km} km</i>` : null}${meta.songs.length ? html`<i class="t-sp">🎵 ${meta.songs.length}</i>` : null}${meta.cof.length ? html`<i class="t-cf">☕</i>` : null}</span></div>
@@ -9264,7 +9431,23 @@ function VlogPlayer({ walks, meta, S, onClose, onSave }) {
           <label class=${'vl-t' + (ui.track === 'file' ? ' on' : '')}><b>🎵</b><span>${ui.file ? fitS(ui.file, 14) : 'My song'}</span><input type="file" accept="audio/*" hidden onChange=${pickSong} /></label>
         </div>
         ${sg ? html`<a class="vl-sp" href=${sg.url} target="_blank" rel="noopener">${sg.art ? html`<img src=${sg.art} alt="" />` : html`<span class="vl-sp-0">🎵</span>`}<span><small>played on this walk · plays in Spotify</small><b>${sg.n}</b><em>${sg.a}</em></span><i>▶ Play</i></a>` : null}
-        <div class="vl-row"><button class="btn wht" disabled=${ui.st !== 'ready' || ui.rec} onClick=${tap}>${ui.play && !ui.rec ? '⏸ Pause' : '▶ Play'}</button><button class="btn cta" disabled=${ui.st !== 'ready' || ui.rec} onClick=${rec}>${ui.rec ? 'Saving… ' + ui.recP + '%' : '💾 Save video'}</button></div>
+        <div class="vl-row vl-row3"><button class="btn wht" disabled=${ui.st !== 'ready' || ui.rec} onClick=${tap}>${ui.play && !ui.rec ? '⏸ Pause' : '▶ Play'}</button><button class=${'btn wht vl-edb' + (ui.ed ? ' on' : '')} disabled=${ui.st !== 'ready' || ui.rec} aria-expanded=${ui.ed} onClick=${() => { tick(); up({ ed: !ui.ed }); }}>✏️ Customise</button><button class="btn cta" disabled=${ui.st !== 'ready' || ui.rec} onClick=${rec}>${ui.rec ? 'Saving… ' + ui.recP + '%' : '💾 Save'}</button></div>
+        ${ui.ed && ui.st === 'ready' ? html`<div class="vl-ed">
+          <button class="vl-ai" disabled=${!!ui.aiP || ui.rec} onClick=${autoEdit}><span class="vl-ai-ic">✨</span><span><b>${ui.aiP || 'Auto-edit'}</b><small>${ui.aiP ? 'checking light, sharpness, shake and talking' : 'looks at every clip and sets everything up for you'}</small></span></button>
+          ${ui.ai ? html`<ul class="vl-why">${ui.ai.map((x, i) => html`<li key=${i} style=${'--i:' + i}>${x}</li>`)}</ul>` : null}
+          <div class="vl-sec">Show</div>
+          <div class="vl-tg">${[['intro', '🎬 Intro'], ['names', '🏷️ Names & time'], ['lines', '💬 Fun stickers'], ['caps', '✍️ Captions'], ['subs', '🔤 Subtitles'], ['broll', '🌳 Scenery shots'], ['zoom', '🔍 Slow zoom'], ['coffee', '☕ Coffee card'], ['split', '📱📱 Split screen'], ['outro', '💞 Ending']].map(([k, l]) => html`<button key=${k} class=${'vl-sw' + (ui.o[k] ? ' on' : '')} role="switch" aria-checked=${!!ui.o[k]} onClick=${() => setO({ [k]: ui.o[k] ? 0 : 1 })}><span>${l}</span><i></i></button>`)}</div>
+          <div class="vl-sec">Look</div>
+          <div class="vl-looks">${Object.entries(VL_LOOKS).map(([k, [l, f]]) => html`<button key=${k} class=${'vl-lk' + (ui.o.look === k ? ' on' : '')} aria-pressed=${ui.o.look === k} onClick=${() => setO({ look: k })}><i style=${'filter:' + f}></i><span>${l}</span></button>`)}</div>
+          <div class="vl-sec">Words</div>
+          <input class="inp vl-in" maxlength="28" placeholder=${'Title · walk #' + meta.n} value=${ui.o.title} onChange=${e => setO({ title: e.target.value.trim() }, true)} />
+          <input class="inp vl-in" maxlength="40" placeholder=${'Ending line · ' + meta.bye} value=${ui.o.bye} onChange=${e => setO({ bye: e.target.value.trim() }, true)} />
+          <div class="vl-sec">Clips <small>tap to leave one out · type a subtitle under it</small></div>
+          <div class="vl-clips">${R.current.clips.map(c => { const off = (ui.o.skip || {})[c.w.id]; return html`<div key=${c.w.id} class=${'vl-cl' + (off ? ' off' : '')}>
+              <button class="vl-cl-th" aria-pressed=${!off} aria-label=${(off ? 'Put back ' : 'Leave out ') + (c.ph ? 'photo' : 'clip')} onClick=${() => setO({ skip: { ...(ui.o.skip || {}), [c.w.id]: !off } })}>${c.ph ? html`<img src=${c.u} alt="" />` : html`<video src=${c.u + '#t=0.8'} muted playsInline preload="metadata"></video>`}<span>${off ? 'left out' : c.ph ? '📷' : durTxt(c.dur)}</span></button>
+              ${c.ph ? null : html`<input class="vl-sub" maxlength="90" placeholder="subtitle…" value=${(ui.o.sub || {})[c.w.id] || ''} onChange=${e => setO({ sub: { ...(ui.o.sub || {}), [c.w.id]: e.target.value.trim() } }, true)} />`}</div>`; })}</div>
+          <div class="vl-row"><button class="btn wht sm" onClick=${() => { tick(); const { skip, sub, ...rest } = ui.o; lsSet('olw-vl-o-def', rest); }}>⭐ Use for every walk</button><button class="btn wht sm" onClick=${() => { lsSet(oKey, {}); setO({ ...VL_DEF, ...lsGet('olw-vl-o-def', {}) }); up({ ai: null }); }}>↺ Reset</button></div>
+        </div>` : null}
         ${ui.err && ui.st !== 'err' ? html`<p class="vl-err" role="alert">${ui.err}</p>` : null}
         <p class="vl-note">${ui.track === 'mix' ? 'Your real voices, with a soft beat underneath.' : ui.track === 'lofi' ? 'Only the beat, made on your phone, so it is in the saved video too.' : ui.track === 'clip' ? 'Only the real sound from your clips.' : ui.file ? 'Your song plays under the whole vlog.' : 'Pick a song file from your phone.'}${ui.rec ? '' : ' Saving takes as long as the vlog plays.'}</p>`}
     </div>
