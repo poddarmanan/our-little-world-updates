@@ -4471,6 +4471,20 @@ html.lite .app .av{animation:none!important}
 .db2-th img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fffdfb;border-radius:12px}
 .db2-th span{font:600 13px/1.2 var(--fu);color:#2b2228;padding:0 4px 2px}
 @media (prefers-reduced-motion:reduce){.db2,.db2-pick,.db2-th{animation:none!important}}
+
+/* ===== v74: the chat shows itself, always =====
+   v68 stopped drawing the page under the open chat (content-visibility); on some Android web engines that blanked
+   the whole screen (a black screen after the PIN). That's gone: the chat simply covers the page, and the backdrop is
+   the chat's own colour so nothing light can show at the edges while the keyboard moves. */
+html.igf-cover .app>*{content-visibility:visible!important;visibility:visible!important}
+html.igf-on:not(.igf-cover) .app>:not(.igf):not(.toast):not(.toasts){opacity:1!important;transition:none!important}
+.app .igf{will-change:auto}
+
+/* v74b: while the chat is open, the decorative backgrounds behind it (never visible anyway) are simply switched off */
+html.igf-on .pagebg>*,html.igf-on .dio,html.igf-on .floaty,html.igf-on .tod{display:none!important}
+
+/* v74c: no lazy rendering anywhere (it caused blank flashes and scroll jumps on Android) */
+.app .ml-mo{content-visibility:visible!important;contain-intrinsic-size:none!important}
 </style>
 </head>
 <body>
@@ -4487,7 +4501,7 @@ const LS_CK = 'tm-diary-cookie', LS_PING = 'tm-diary-ping-';
 const LS_ME = 'tm-diary-me', LS_PREF = 'tm-diary-prefs', LS_DATA = 'tm-diary-v1';
 const DEF_PREFS = { walkSongs: false, homeStyle: 'Love note', lockPrivate: true, bwPhotos: false, accent: 'Strawberry', fx: 'Cute', intros: 'Always', ring: 'warm', bdrop: 'velvet', sound: true };
 const MAX_BYTES = 20 * 1024 * 1024, WALK_MAX = 280 * 1024 * 1024, WALK_SHRINK = 100 * 1024 * 1024, WALK_SEC = 600;
-const APP_VERSION = '1.9.4';
+const APP_VERSION = '1.9.5';
 const isObjX = x => x && typeof x === 'object' && !Array.isArray(x);
 const mergeDeep = (a, b) => { const o = { ...(a || {}) }; Object.keys(b || {}).forEach(k => { o[k] = isObjX(b[k]) && isObjX(o[k]) ? mergeDeep(o[k], b[k]) : b[k]; }); return o; };
 const MEDIA_RE = /^[al]:[A-Za-z0-9._-]{3,}$/;
@@ -6055,16 +6069,15 @@ class App extends Component {
     if (!el) { H.classList.remove('igf-on', 'igf-cover'); clearTimeout(this._igCov); return; }
     H.classList.add('igf-on');
     if (el._vv) return; el._vv = 1;
-    // once the chat has slid up, stop drawing the page underneath: nothing can flash through, and the keyboard resize
-    // no longer has to re-lay-out the whole app behind the chat (that reflow was the stutter)
-    clearTimeout(this._igCov); this._igCov = setTimeout(() => { if (el.isConnected && !el.classList.contains('igf-out')) H.classList.add('igf-cover'); }, RM ? 0 : 440);
+
     const vv = window.visualViewport;
     const fit = () => {
       if (!el.isConnected) { if (vv) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); } removeEventListener('resize', fit); return; }
       const h = vv ? vv.height : innerHeight, top = vv ? vv.offsetTop : 0, l = el.querySelector('.ig-list'), near = l && l.scrollHeight - l.scrollTop - l.clientHeight < 140;
       // Android resizes the whole page for the keyboard: let CSS (top:0;bottom:0) follow it in the same frame instead of chasing it from JS
-      if (!vv || Math.abs(h - innerHeight) < 3) { if (el.style.height) el.style.height = ''; if (el.style.transform) el.style.transform = ''; }
-      else { el.style.height = Math.round(h) + 'px'; el.style.transform = top > 0 ? 'translateY(' + Math.round(top) + 'px)' : ''; }
+      const kb = vv && innerHeight - h > 80;
+      if (!kb) { if (el.style.height) el.style.height = ''; if (el.style.top) el.style.top = ''; if (el.style.transform) el.style.transform = ''; }
+      else { el.style.height = Math.round(h) + 'px'; el.style.top = Math.round(Math.max(0, Math.min(top, innerHeight - h))) + 'px'; if (el.style.transform) el.style.transform = ''; }
       if (l && near) requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; });
     };
     if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); } addEventListener('resize', fit);
