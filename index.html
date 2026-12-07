@@ -4410,6 +4410,67 @@ html.lite .app .av{animation:none!important}
 .vl.ed .vl-ctl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:24px;scrollbar-width:none}
 .vl.ed .vl-ctl::-webkit-scrollbar{display:none}
 .vl.ed .vl-note{display:none}
+
+/* ===== v72: tidier walks: day stacks in "recently", a proper chip for "stack them" ===== */
+.app .wk-days{display:flex!important;gap:12px;overflow-x:auto;padding:6px 4px 10px;scrollbar-width:none}
+.app .wk-days::-webkit-scrollbar{display:none}
+.app .wk-dmini{flex:none!important;width:128px!important;background:none!important;box-shadow:none!important;overflow:visible!important;display:flex;flex-direction:column;gap:8px}
+.app .wk-dp{position:relative;display:block;width:128px;height:160px}
+.app .wk-dpc{position:absolute;inset:6px;border-radius:16px;overflow:hidden;background:#cfeee2;box-shadow:0 0 0 3px #fff,0 8px 18px -10px rgba(31,94,72,.6);transform:translateX(calc(var(--j) * 5px)) rotate(calc(var(--j) * 5deg - 4deg));transition:transform .3s cubic-bezier(.2,0,0,1)}
+.app .wk-dpc img,.app .wk-dpc video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.app .wk-dmini:active .wk-dpc{transform:translateX(calc(var(--j) * 10px)) rotate(calc(var(--j) * 9deg - 7deg))}
+.app .wk-dl{font:500 12px/1.2 var(--fu)!important;color:#24745a!important;padding:0 4px!important;text-align:left}.app .wk-dl b{font-weight:700}
+.app .wk-stackup{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:7px 12px!important;border-radius:999px;background:rgba(0,0,0,.04);font:600 12.5px/1 var(--fu)!important;color:var(--ink,#3b2531)!important;text-decoration:none!important;background-image:none!important}
+.app .wk-stackup::after{display:none!important}
+.vp video{background:#1a1418}
+
+/* ===== v73: the drawing board, redesigned: a sheet of paper, a calm tool dock, colouring pages by difficulty ===== */
+.db2{position:fixed;inset:0;z-index:88;display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));background:#f6efe9;animation:db2In .38s cubic-bezier(.32,.72,0,1) both;touch-action:none}
+@keyframes db2In{from{translate:0 100%}}
+.db2-top{display:flex;align-items:center;gap:10px}
+.db2-ic{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#fff;color:#2b2228;display:grid;place-items:center;padding:0;box-shadow:0 0 0 1px rgba(43,34,40,.08);transition:scale .14s,opacity .2s}
+.db2-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.db2-ic.sm{width:38px;height:38px}.db2-ic:active{scale:.9}.db2-ic:disabled{opacity:.35}
+.db2-seg{flex:1;display:flex;padding:3px;border-radius:14px;background:rgba(43,34,40,.06)}
+.db2-seg button{flex:1;border:0;background:none;padding:8px 6px;border-radius:11px;font:600 13.5px/1 var(--fu);color:#8a7c84;transition:background-color .2s,color .2s,box-shadow .2s}
+.db2-seg button.on{background:#fff;color:#2b2228;box-shadow:0 1px 3px rgba(43,34,40,.12)}
+.db2-save{flex:none;border:0;border-radius:999px;padding:11px 18px;background:#2b2228;color:#fff;font:600 14px/1 var(--fu);transition:opacity .2s,scale .14s}
+.db2-save:disabled{opacity:.3}.db2-save:active{scale:.95}
+.db2-who{display:flex;align-items:center;gap:6px;justify-content:center;font:500 12px/1.2 var(--fu);color:#8a7c84;min-height:18px}
+.db2-pg{border:0;background:rgba(43,34,40,.06);border-radius:999px;padding:4px 9px;font:600 12px/1 var(--fu);color:#2b2228}
+.db2-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.db2-paper{position:relative;height:100%;max-width:100%;aspect-ratio:4/5;max-height:100%;border-radius:18px;overflow:hidden;background:#fffdfb;box-shadow:0 1px 2px rgba(43,34,40,.06),0 18px 40px -20px rgba(43,34,40,.35);touch-action:none;cursor:crosshair}
+.db2-paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.db2-dock{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(43,34,40,.06),0 10px 30px -18px rgba(43,34,40,.3)}
+.db2-row{display:flex;align-items:center;gap:4px}
+.db2-sp{flex:1}
+.db2-tool{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:5px 6px;border-radius:12px;min-width:50px;transition:background-color .2s,scale .14s}
+.db2-tool b{font-size:22px;line-height:1;transition:translate .2s cubic-bezier(.2,.9,.25,1.3)}
+.db2-tool small{font:600 10.5px/1 var(--fu);color:#8a7c84}
+.db2-tool.on{background:rgba(255,79,139,.1)}.db2-tool.on b{translate:0 -3px}.db2-tool.on small{color:#2b2228}
+.db2-tool:active{scale:.92}
+.db2-size{display:flex;align-items:center;gap:12px;padding:0 6px}
+.db2-dotp{flex:none;border-radius:50%;box-shadow:0 0 0 1px rgba(43,34,40,.12);transition:width .1s,height .1s}
+.db2-size input{flex:1;accent-color:#2b2228}
+.db2-tip{margin:0;text-align:center;font:500 12px/1.4 var(--fu);color:#8a7c84}
+.db2-pal{display:flex;gap:7px;overflow-x:auto;padding:3px 2px;scrollbar-width:none}.db2-pal::-webkit-scrollbar{display:none}
+.db2-c{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);padding:0;transition:scale .15s cubic-bezier(.2,.9,.25,1.3),box-shadow .15s}
+.db2-c.on{scale:1.12;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.db2-cus{position:relative;background:conic-gradient(#ff4f8b,#ffc83d,#8fd35f,#3ec1d3,#8b5cf6,#ff4f8b);overflow:hidden;cursor:pointer}
+.db2-cus input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.db2-pick{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;background:#f6efe9;animation:db2Pk .32s cubic-bezier(.2,0,0,1) both}
+@keyframes db2Pk{from{opacity:0;translate:0 16px}}
+.db2-pk-h{display:flex;align-items:center;justify-content:space-between}.db2-pk-h b{font:500 24px/1.1 var(--fd);letter-spacing:-.02em;color:#2b2228}
+.db2-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.db2-lv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(43,34,40,.07);text-align:left;transition:box-shadow .2s,background-color .2s}
+.db2-lv b{font:700 14px/1 var(--fu);color:#2b2228}.db2-lv small{font:500 11px/1.2 var(--fu);color:#8a7c84}
+.db2-lv button.on{background:#2b2228}.db2-lv button.on b{color:#fff}.db2-lv button.on small{color:rgba(255,255,255,.7)}
+.db2-grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;padding-bottom:10px}
+.db2-th{display:flex;flex-direction:column;gap:6px;border:0;padding:8px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(43,34,40,.06);animation:db2Pk .35s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--i) * 40ms);transition:scale .14s}
+.db2-th:active{scale:.96}
+.db2-th img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fffdfb;border-radius:12px}
+.db2-th span{font:600 13px/1.2 var(--fu);color:#2b2228;padding:0 4px 2px}
+@media (prefers-reduced-motion:reduce){.db2,.db2-pick,.db2-th{animation:none!important}}
 </style>
 </head>
 <body>
@@ -4426,7 +4487,7 @@ const LS_CK = 'tm-diary-cookie', LS_PING = 'tm-diary-ping-';
 const LS_ME = 'tm-diary-me', LS_PREF = 'tm-diary-prefs', LS_DATA = 'tm-diary-v1';
 const DEF_PREFS = { walkSongs: false, homeStyle: 'Love note', lockPrivate: true, bwPhotos: false, accent: 'Strawberry', fx: 'Cute', intros: 'Always', ring: 'warm', bdrop: 'velvet', sound: true };
 const MAX_BYTES = 20 * 1024 * 1024, WALK_MAX = 280 * 1024 * 1024, WALK_SHRINK = 100 * 1024 * 1024, WALK_SEC = 600;
-const APP_VERSION = '1.9.3';
+const APP_VERSION = '1.9.4';
 const isObjX = x => x && typeof x === 'object' && !Array.isArray(x);
 const mergeDeep = (a, b) => { const o = { ...(a || {}) }; Object.keys(b || {}).forEach(k => { o[k] = isObjX(b[k]) && isObjX(o[k]) ? mergeDeep(o[k], b[k]) : b[k]; }); return o; };
 const MEDIA_RE = /^[al]:[A-Za-z0-9._-]{3,}$/;
@@ -4812,7 +4873,7 @@ function VPlayer({ src, cls, style, poster, rounded }) {
   const full = e => { e.stopPropagation(); tick(); const el = wR.current; try { if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); else if (vR.current.webkitEnterFullscreen) vR.current.webkitEnterFullscreen(); } catch (er) {} };
   const mute = e => { e.stopPropagation(); tick(); const v = vR.current; v.muted = !v.muted; up({ mute: v.muted }); ping(); };
   return html`<div ref=${wR} class=${'vp' + (s.show || !s.play ? ' on' : '') + (s.play ? ' playing' : '') + (s.full ? ' full' : '') + (rounded ? ' rnd' : '') + (cls ? ' ' + cls : '')} style=${style || ''} onClick=${tapStage}>
-    <video ref=${vR} src=${src} poster=${poster || null} playsinline preload="metadata"></video>
+    <video ref=${vR} src=${/#t=/.test(src || '') ? src : src + '#t=0.1'} poster=${poster || 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'} playsinline preload="metadata"></video>
     ${s.wait && s.play ? html`<span class="vp-spin" aria-hidden="true"></span>` : null}
     ${s.skip ? html`<span key=${s.skip.k} class=${'vp-sk ' + (s.skip.dir < 0 ? 'l' : 'r')} aria-hidden="true">${s.skip.dir < 0 ? '« 5s' : '5s »'}</span>` : null}
     <button class="vp-big" aria-label=${s.play ? 'Pause' : 'Play'} onClick=${e => { e.stopPropagation(); toggle(); ping(); }}>${s.play ? html`<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>` : html`<svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>`}</button>
@@ -6283,7 +6344,7 @@ class App extends Component {
             <label class="wk-tadd" aria-label="Add more clips or photos"><span>＋</span><small>more</small><input type="file" accept="video/*,image/*" multiple hidden disabled=${!!W.busy} onChange=${e => this.walkPick(e)} /></label></div>` : null}
           ${!W.url && W.shrink == null ? html`<div class="rec-wrap"><${Bloom} cls="rec labeled" icon="🎥" show="Add today's walk" label="Add today's walk" items=${[{ e: '📹', l: 'Film it now', file: { accept: 'video/*', capture: 'environment', onChange: e => this.walkPick(e) } }, { e: '📸', l: 'Take a photo', file: { accept: 'image/*', capture: 'environment', onChange: e => this.walkPick(e) } }, { e: '📎', l: 'Pick clips & photos', file: { accept: 'video/*,image/*', multiple: true, onChange: e => this.walkPick(e) } }]} /></div>` : null}
           ${!W.url && d.walks.length ? html`<div class="wk-recent"><div class="sw-h"><span class="lab">recently</span><button class="txt" onClick=${() => this.setState(x => ({ pt: { ...(x.pt || {}), walk: 'list' } }))}>see all ${d.walks.length} →</button></div>
-            <div class="wk-row" data-noswipe>${d.walks.slice(0, 6).map(w => html`<button key=${w.id} class="wk-mini" onClick=${() => this.setState(x => ({ pt: { ...(x.pt || {}), walk: 'list' } }))}>${w.kind === 'p' ? html`<img src=${this.store.url(w.media)} alt="" loading="lazy" />` : html`<video src=${this.store.url(w.media) + '#t=0.5'} muted playsInline preload="metadata"></video>`}<span>${w.author === v.me ? 'you' : w.author} · ${fmt(w.date, { day: 'numeric', month: 'short' })}</span></button>`)}</div></div>` : null}
+            <div class="wk-row wk-days" data-noswipe>${(() => { const byD = []; d.walks.forEach(w => { const g = byD.find(x => x.date === w.date); if (g) g.ws.push(w); else byD.push({ date: w.date, ws: [w] }); }); return byD.slice(0, 6); })().map(g => html`<button key=${g.date} class="wk-mini wk-dmini" onClick=${() => { tick(); this.setState(x => ({ pt: { ...(x.pt || {}), walk: 'list' } })); }}><span class="wk-dp">${g.ws.slice(0, 3).reverse().map((w, j, a) => html`<span key=${w.id} class="wk-dpc" style=${'--j:' + (a.length - 1 - j)}>${w.kind === 'p' ? html`<img src=${this.store.url(w.media)} alt="" loading="lazy" />` : html`<video src=${this.store.url(w.media) + '#t=0.5'} muted playsInline preload="metadata"></video>`}</span>`)}</span><span class="wk-dl"><b>${fmt(g.date, { day: 'numeric', month: 'short' })}</b> · ${g.ws.length} ${g.ws.length > 1 ? 'things' : g.ws[0].kind === 'p' ? 'photo' : 'clip'}</span></button>`)}</div></div>` : null}
           ${W.shrink != null ? html`<div class="shrink"><span>✨ Making ${W.shrinkN ? 'clip ' + W.shrinkN : 'your clip'} lighter so it fits…</span><i style=${'--p:' + Math.round(W.shrink * 100) + '%'}></i></div>` : null}
           ${W.err ? html`<span role="alert" style="font-size:14px;color:var(--pkd);font-weight:700">${W.err}</span>` : null}
           ${W.url ? html`<div class="card rv pop" style="display:flex;flex-direction:column;gap:10px">
@@ -8377,37 +8438,141 @@ function onThisDay(v, S) {
 
 /* ================= v12: together now ================= */
 const DRAW_C = ['#ff5d8f', '#9b7bff', '#2fbf8f', '#ffb300', '#3d8bff', '#4a2c3a', '#ffffff'];
+/* ================= v73: drawing, rebuilt — pen, marker, paint bucket, eraser, undo, and colouring pages ================= */
+// colouring pages: original line art on a 400×500 board, Easy (big shapes) → Medium (scenes) → Hard (lots of tiny areas)
+const CPAGES = (() => {
+  const f = n => Math.round(n * 10) / 10;
+  const S = (b, sw) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none" stroke="#2b2228" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round">' + b + '</svg>';
+  const C = (x, y, r) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`, E = (x, y, rx, ry, rot) => `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}"${rot ? ` transform="rotate(${rot} ${f(x)} ${f(y)})"` : ''}/>`;
+  const R = (x, y, w, h, r) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r || 0}"/>`, P = d => `<path d="${d}"/>`, L = (a, b, c, d) => `<path d="M${f(a)} ${f(b)}L${f(c)} ${f(d)}"/>`;
+  const heart = (cx, cy, s) => `M${f(cx)} ${f(cy + s * .9)}C${f(cx - s * 1.65)} ${f(cy - s * .15)} ${f(cx - s * .95)} ${f(cy - s * 1.35)} ${f(cx)} ${f(cy - s * .42)}C${f(cx + s * .95)} ${f(cy - s * 1.35)} ${f(cx + s * 1.65)} ${f(cy - s * .15)} ${f(cx)} ${f(cy + s * .9)}Z`;
+  const petals = (cx, cy, n, r1, r2, w, rot) => { let o = ''; for (let i = 0; i < n; i++) { const a = (rot || 0) + i * 2 * Math.PI / n, x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1, x2 = cx + Math.cos(a) * r2, y2 = cy + Math.sin(a) * r2, nx = -Math.sin(a) * w, ny = Math.cos(a) * w, mx = (x1 + x2) / 2, my = (y1 + y2) / 2; o += P(`M${f(x1)} ${f(y1)}Q${f(mx + nx)} ${f(my + ny)} ${f(x2)} ${f(y2)}Q${f(mx - nx)} ${f(my - ny)} ${f(x1)} ${f(y1)}Z`); } return o; };
+  const cloud = (x, y, k) => P(`M${f(x)} ${f(y)}c${f(-24 * k)} 0 ${f(-28 * k)} ${f(-34 * k)} ${f(-4 * k)} ${f(-38 * k)}c${f(4 * k)} ${f(-26 * k)} ${f(44 * k)} ${f(-30 * k)} ${f(52 * k)} ${f(-6 * k)}c${f(22 * k)} ${f(-12 * k)} ${f(48 * k)} ${f(4 * k)} ${f(40 * k)} ${f(26 * k)}c${f(20 * k)} ${f(6 * k)} ${f(14 * k)} ${f(20 * k)} ${f(-4 * k)} ${f(18 * k)}Z`);
+  const star = (x, y, r) => P(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; return (i ? 'L' : 'M') + f(x + Math.cos(a) * rr) + ' ' + f(y + Math.sin(a) * rr); }).join('') + 'Z');
+  const pages = [];
+  const add = (id, lvl, n, body, sw) => pages.push({ id, lvl, n, svg: S(body, sw) });
+  // ---------- easy ----------
+  add('heart', 'easy', 'Big heart', P(heart(200, 250, 120)) + P(heart(200, 238, 48)) + star(70, 90, 18) + star(330, 110, 14) + star(320, 420, 18) + C(80, 410, 10), 6);
+  add('sun', 'easy', 'Happy sun', C(200, 240, 88) + Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, b = .2; return P(`M${f(200 + Math.cos(a - b) * 108)} ${f(240 + Math.sin(a - b) * 108)}L${f(200 + Math.cos(a) * 168)} ${f(240 + Math.sin(a) * 168)}L${f(200 + Math.cos(a + b) * 108)} ${f(240 + Math.sin(a + b) * 108)}Z`); }).join('') + C(170, 222, 10) + C(230, 222, 10) + P('M165 262Q200 292 235 262') + C(150, 258, 12) + C(250, 258, 12), 6);
+  add('balloons', 'easy', 'Balloons', E(130, 190, 62, 76) + E(270, 160, 58, 72, 8) + E(205, 280, 54, 66, -6) + P('M122 266l8 12l10-12Z') + P('M262 232l8 12l10-12Z') + P('M198 346l8 12l10-12Z') + P('M131 278C120 340 160 380 150 470') + P('M271 244C300 320 240 390 260 470') + P('M207 358C200 400 215 430 205 470') + cloud(60, 450, .9), 6);
+  add('cupcake', 'easy', 'Cupcake', P('M110 290L140 450H260L290 290Z') + L(160, 290, 175, 450) + L(200, 290, 200, 450) + L(240, 290, 225, 450) + P('M100 292C80 262 110 236 140 246C138 200 200 190 210 226C230 186 300 200 286 248C320 244 322 286 300 292Z') + P('M150 230C170 180 240 170 250 214') + C(200, 150, 24) + P('M206 128Q215 100 240 92'), 6);
+  add('kitty', 'easy', 'Kitty', E(200, 250, 130, 112) + P('M98 190L92 70L170 150Z') + P('M302 190L308 70L230 150Z') + P('M108 168L106 104L148 148Z') + P('M292 168L294 104L252 148Z') + E(155, 240, 18, 24) + E(245, 240, 18, 24) + P('M186 280H214L200 296Z') + P('M200 296Q186 318 170 306M200 296Q214 318 230 306') + L(60, 270, 130, 280) + L(64, 300, 130, 294) + L(340, 270, 270, 280) + L(336, 300, 270, 294) + P('M120 350Q200 390 280 350L282 372Q200 412 118 372Z') + C(200, 400, 18), 6);
+  add('flower', 'easy', 'Flower pot', petals(200, 170, 6, 32, 112, 44) + C(200, 170, 34) + P('M200 280C196 320 204 350 200 380') + P('M200 330C170 300 130 310 120 330C150 350 180 345 200 330Z') + P('M202 350C232 320 272 330 282 350C252 370 222 365 202 350Z') + P('M130 380H270L250 470H150Z') + R(120, 372, 160, 22, 8), 6);
+  // ---------- medium ----------
+  add('house', 'medium', 'Little house', P('M40 440H360') + R(90, 250, 220, 190) + P('M70 255L200 140L330 255Z') + R(250, 150, 30, 60) + R(175, 330, 50, 110, 4) + C(215, 388, 4) + R(110, 280, 50, 50) + L(135, 280, 135, 330) + L(110, 305, 160, 305) + R(240, 280, 50, 50) + L(265, 280, 265, 330) + L(240, 305, 290, 305) + C(200, 215, 18) + L(200, 197, 200, 233) + L(182, 215, 218, 215) + C(340, 70, 30) + R(28, 340, 24, 100) + C(40, 320, 30) + C(20, 300, 18) + C(60, 300, 20) + P('M175 440L150 490M225 440L250 490') + Array.from({ length: 5 }, (_, i) => R(300 + i * 18, 400, 12, 40, 3)).join('') + L(296, 414, 392, 414) + cloud(120, 80, .7), 4);
+  add('teddy', 'medium', 'Teddy bear', C(130, 110, 38) + C(270, 110, 38) + C(130, 110, 18) + C(270, 110, 18) + C(200, 170, 85) + E(200, 205, 40, 30) + E(200, 192, 14, 10) + P('M200 202V214M186 222Q200 232 214 222') + C(168, 160, 9) + C(232, 160, 9) + E(200, 345, 100, 110) + E(200, 360, 56, 64) + E(100, 310, 30, 58, 30) + E(300, 310, 30, 58, -30) + C(140, 445, 42) + C(260, 445, 42) + C(140, 450, 18) + C(260, 450, 18) + C(124, 422, 7) + C(140, 416, 7) + C(156, 422, 7) + C(244, 422, 7) + C(260, 416, 7) + C(276, 422, 7) + P('M200 258L160 240L160 276Z') + P('M200 258L240 240L240 276Z') + C(200, 258, 9), 4);
+  add('cafe', 'medium', 'Coffee date', R(40, 40, 320, 200, 12) + L(200, 40, 200, 240) + L(40, 140, 360, 140) + P('M40 360H360L340 380H60Z') + L(80, 380, 90, 490) + L(320, 380, 310, 490) + E(130, 352, 60, 12) + E(270, 352, 60, 12) + P('M95 280H165L158 345Q130 356 102 345Z') + P('M235 280H305L298 345Q270 356 242 345Z') + P('M165 292C190 292 190 330 162 328') + P('M305 292C330 292 330 330 302 328') + E(130, 280, 35, 8) + E(270, 280, 35, 8) + P(heart(130, 280, 9).replace(/Z$/, 'Z')) + P(heart(270, 280, 9)) + P('M120 262C110 248 130 238 120 222M140 262C130 248 150 238 140 222') + P('M260 262C250 248 270 238 260 222M280 262C270 248 290 238 280 222') + R(188, 300, 24, 45, 6) + C(200, 284, 12) + C(186, 276, 9) + C(214, 276, 9) + cloud(110, 120, .55) + C(300, 90, 22), 4);
+  add('butterfly', 'medium', 'Butterfly', E(200, 260, 14, 90) + C(200, 160, 16) + P('M194 148C180 110 160 96 146 92M206 148C220 110 240 96 254 92') + C(146, 92, 6) + C(254, 92, 6) + P('M188 220C120 120 30 140 50 220C64 270 140 270 188 250Z') + P('M212 220C280 120 370 140 350 220C336 270 260 270 212 250Z') + P('M188 270C130 270 70 300 90 360C110 410 170 380 190 320Z') + P('M212 270C270 270 330 300 310 360C290 410 230 380 210 320Z') + C(110, 200, 26) + C(290, 200, 26) + C(150, 230, 12) + C(250, 230, 12) + C(130, 330, 18) + C(270, 330, 18) + E(90, 180, 10, 14) + E(310, 180, 10, 14) + P('M100 248Q140 236 180 244M300 248Q260 236 220 244'), 4);
+  add('hotair', 'medium', 'Balloon ride', C(200, 180, 130) + P('M200 50C140 90 140 270 200 310M200 50C260 90 260 270 200 310M200 50C100 100 90 250 160 300M200 50C300 100 310 250 240 300') + P('M78 150Q200 175 322 150M74 210Q200 238 326 210') + L(160, 300, 170, 380) + L(240, 300, 230, 380) + L(200, 310, 200, 380) + R(160, 380, 80, 56, 6) + L(160, 398, 240, 398) + L(160, 416, 240, 416) + L(180, 380, 180, 436) + L(200, 380, 200, 436) + L(220, 380, 220, 436) + cloud(70, 420, .9) + cloud(300, 470, .8) + cloud(320, 70, .55) + P('M40 80q10-10 20 0q10-10 20 0M330 330q8-8 16 0q8-8 16 0'), 4);
+  add('bouquet', 'medium', 'Bouquet', petals(150, 140, 5, 18, 62, 26) + C(150, 140, 18) + petals(255, 130, 8, 14, 52, 16, .3) + C(255, 130, 15) + petals(205, 215, 6, 16, 58, 24, .5) + C(205, 215, 17) + P('M110 200C80 220 70 260 90 270C110 250 120 230 110 200Z') + P('M300 190C330 210 340 250 320 260C300 240 290 220 300 190Z') + P('M150 200L190 330M255 180L215 330M205 270V330') + P('M120 280L200 480L280 280Z') + P('M150 300L200 470M250 300L200 470') + P('M200 330C160 300 140 330 170 345C185 352 200 340 200 330ZM200 330C240 300 260 330 230 345C215 352 200 340 200 330Z') + C(200, 333, 8) + P('M196 340L176 390M204 340L224 390'), 4);
+  // ---------- hard ----------
+  { let b = C(200, 250, 22); [[8, 22, 70, 16, 0], [12, 70, 112, 13, .26], [16, 112, 150, 10, 0], [24, 150, 185, 7, .13]].forEach(([n, r1, r2, w, rot]) => { b += C(200, 250, r1) + petals(200, 250, n, r1, r2, w, rot); }); b += C(200, 250, 185) + C(200, 250, 192); for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16; b += C(200 + Math.cos(a) * 170, 250 + Math.sin(a) * 170, 5); } add('mandala', 'hard', 'Mandala', b, 2.4); }
+  { const hp = heart(200, 262, 150); let g = ''; for (let k = -500; k < 900; k += 26) { g += L(k, 0, k - 500, 500) + L(k - 500, 0, k, 500); } add('mosaic', 'hard', 'Heart mosaic', `<defs><clipPath id="hm"><path d="${hp}"/></clipPath></defs><g clip-path="url(#hm)">${g}</g>` + P(hp) + P(heart(200, 250, 54)) + star(60, 60, 20) + star(345, 70, 16) + star(350, 440, 20) + star(50, 440, 14), 2.4); }
+  { let g = ''; const r = 34; for (let row = -1; row < 12; row++) for (let col = -1; col < 9; col++) { const x = 60 + col * r + (row % 2 ? r / 2 : 0), y = 80 + row * r * .866; g += C(x, y, r); } add('lifeflower', 'hard', 'Flower of life', `<defs><clipPath id="fl"><circle cx="200" cy="250" r="168"/></clipPath></defs><g clip-path="url(#fl)">${g}</g>` + C(200, 250, 168) + C(200, 250, 180) + petals(200, 250, 24, 180, 214, 7), 2.2); }
+  { let b = ''; [[20, 210], [70, 160], [120, 250], [170, 120], [225, 190], [280, 140], [330, 230]].forEach(([x, top], i) => { const w = i === 3 ? 55 : 50; b += R(x, top, w, 470 - top); for (let y = top + 16; y < 450; y += 26) for (let xx = x + 8; xx + 12 < x + w; xx += 16) b += R(xx, y, 10, 14, 1); if (i === 3) b += P(`M${x} ${top}L${x + w / 2} ${top - 40}L${x + w} ${top}`) + L(x + w / 2, top - 40, x + w / 2, top - 70); });
+    b += C(330, 70, 34) + C(318, 62, 26).replace('circle', 'circle') + star(60, 60, 10) + star(120, 90, 7) + star(230, 50, 9) + star(270, 100, 6) + star(160, 40, 6) + L(0, 470, 400, 470) + L(0, 490, 400, 490) + Array.from({ length: 8 }, (_, i) => R(10 + i * 50, 477, 28, 6, 3)).join('');
+    add('city', 'hard', 'City at night', b, 2); }
+  { let b = ''; for (let r = 26; r <= 176; r += 15) b += C(200, 250, r); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; b += L(200 + Math.cos(a) * 26, 250 + Math.sin(a) * 26, 200 + Math.cos(a) * 176, 250 + Math.sin(a) * 176); } b += petals(200, 250, 16, 176, 214, 9) + C(200, 250, 12); add('web', 'hard', 'Rose window', b, 2); }
+  { let b = ''; const s = 64; for (let r = 0; r < 7; r++) for (let c = 0; c < 6; c++) { const x = 8 + c * s, y = 26 + r * s, k = (r * 6 + c) % 4; b += R(x, y, s, s); if (k === 0) b += L(x, y, x + s, y + s) + L(x + s, y, x, y + s); else if (k === 1) b += C(x + s / 2, y + s / 2, 22) + C(x + s / 2, y + s / 2, 10); else if (k === 2) b += P(`M${x + s / 2} ${y + 6}L${x + s - 6} ${y + s / 2}L${x + s / 2} ${y + s - 6}L${x + 6} ${y + s / 2}Z`) + R(x + s / 2 - 8, y + s / 2 - 8, 16, 16); else b += P(heart(x + s / 2, y + s / 2 + 2, 15)) + L(x, y + s / 2, x + 10, y + s / 2) + L(x + s - 10, y + s / 2, x + s, y + s / 2); }
+    add('quilt', 'hard', 'Patchwork quilt', b, 2); }
+  return pages;
+})();
+const CP_URL = pg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pg.svg);
+const DRAW_PAL = ['#2b2228', '#ff4f8b', '#ff8fb8', '#ff7a3d', '#ffc83d', '#8fd35f', '#2fbf8f', '#3ec1d3', '#3d7bff', '#8b5cf6', '#c9a7ff', '#a0613d', '#f5d0b0', '#9aa3ad'];
+const DRAW_TOOLS = [['pen', '✏️', 'Pen'], ['marker', '🖍️', 'Marker'], ['fill', '🪣', 'Fill'], ['eraser', '🧽', 'Eraser']];
+
 function DrawBoard({ room, me, pa, here, onClose, onSave }) {
-  const cv = useRef(), st = useRef({ c: '#ff5d8f', w: 6, cur: null, buf: [], strokes: {} }), [col, setCol] = useState('#ff5d8f'), [wd, setWd] = useState(6), [busy, setBusy] = useState(false), [ink, setInk] = useState(false);
+  const paperR = useRef(), paintR = useRef(), wetR = useRef(), lineR = useRef(), S0 = useRef({ tool: 'pen', c: '#ff4f8b', w: 8, cur: null, buf: [], strokes: {}, undo: [], redo: [], wall: null, page: null });
+  const [ui, setUi] = useState({ tool: 'pen', c: '#ff4f8b', w: 8, mode: 'draw', page: null, pick: false, lvl: 'easy', ink: false, busy: false, nU: 0, nR: 0, recent: [] });
+  const up = o => setUi(x => ({ ...x, ...o })), s = S0.current;
+  const BG = '#fffdfb';
   useEffect(() => {
-    const c = cv.current, dpr = Math.min(2, devicePixelRatio || 1); c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
-    const x = c.getContext('2d'); x.scale(dpr, dpr); x.fillStyle = '#fffaf7'; x.fillRect(0, 0, c.clientWidth, c.clientHeight); x.lineCap = 'round'; x.lineJoin = 'round';
-    st.current.x = x; st.current.W = c.clientWidth; st.current.H = c.clientHeight;
+    const paper = paperR.current, Wc = paper.clientWidth, Hc = paper.clientHeight, dpr = Math.max(1, Math.min(2, Math.sqrt(1.3e6 / (Wc * Hc))));
+    [paintR, wetR, lineR].forEach(r => { r.current.width = Math.round(Wc * dpr); r.current.height = Math.round(Hc * dpr); });
+    s.W = paintR.current.width; s.H = paintR.current.height; s.k = dpr;
+    s.x = paintR.current.getContext('2d', { willReadFrequently: true }); s.wx = wetR.current.getContext('2d'); s.lx = lineR.current.getContext('2d', { willReadFrequently: true });
+    s.x.fillStyle = BG; s.x.fillRect(0, 0, s.W, s.H); [s.x, s.wx].forEach(x => { x.lineCap = 'round'; x.lineJoin = 'round'; });
     document.documentElement.style.overflow = 'hidden';
     const offs = [];
     if (room) {
-      offs.push(room.on('draw', m => { if (m.sameTab) return; const dta = m.data || {}, s = st.current, pts = Array.isArray(dta.p) ? dta.p : []; if (!pts.length) return; const last = s.strokes[dta.id]; seg(last ? [last, ...pts] : pts, String(dta.c || '#4a2c3a').slice(0, 9), Math.min(40, +dta.w || 6)); s.strokes[dta.id] = pts[pts.length - 1]; setInk(true); }));
-      offs.push(room.on('clear', m => { if (m.sameTab) return; wipe(); }));
+      offs.push(room.on('draw', m => { if (m.sameTab) return; const d = m.data || {}, pts = Array.isArray(d.p) ? d.p : []; if (!pts.length) return; const last = s.strokes[d.id]; remote(last ? [last, ...pts] : pts, String(d.c || '#2b2228').slice(0, 9), Math.min(60, +d.w || 6), d.t); s.strokes[d.id] = pts[pts.length - 1]; up({ ink: true }); }));
+      offs.push(room.on('fill', m => { if (m.sameTab) return; const d = m.data || {}; if (typeof d.x === 'number') { flood(d.x, d.y, String(d.c || '#ff4f8b').slice(0, 9)); up({ ink: true }); } }));
+      offs.push(room.on('page', m => { if (m.sameTab) return; const d = m.data || {}; loadPage(d.id || null, true); }));
+      offs.push(room.on('clear', m => { if (m.sameTab) return; wipe(true); }));
     }
     return () => { offs.forEach(f => f && f()); document.documentElement.style.overflow = ''; };
   }, []);
-  const seg = (pts, c, w) => { const s = st.current, x = s.x; if (!x) return; x.strokeStyle = c; x.lineWidth = w; x.beginPath(); pts.forEach((p, k) => { const px = p[0] * s.W, py = p[1] * s.H; k ? x.lineTo(px, py) : x.moveTo(px, py); }); if (pts.length === 1) x.lineTo(pts[0][0] * s.W + .1, pts[0][1] * s.H); x.stroke(); };
-  const wipe = () => { const s = st.current; s.x.fillStyle = '#fffaf7'; s.x.fillRect(0, 0, s.W, s.H); s.strokes = {}; setInk(false); };
-  const flush = () => { const s = st.current; if (!s.cur || !s.buf.length || !room) return; room.emit('draw', { id: s.cur, c: s.c, w: s.w, p: s.buf.map(p => [+p[0].toFixed(4), +p[1].toFixed(4)]) }).catch(() => {}); s.buf = [s.buf[s.buf.length - 1]]; };
-  const pos = e => { const r = cv.current.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
-  const down = e => { e.preventDefault(); try { cv.current.setPointerCapture(e.pointerId); } catch (er) {} const s = st.current, p = pos(e); s.cur = me[0] + uid(); s.last = p; s.buf = [p]; seg([p], s.c, s.w); setInk(true); clearInterval(s.iv); s.iv = setInterval(flush, 60); };
-  const move = e => { const s = st.current; if (!s.cur) return; const p = pos(e); seg([s.last, p], s.c, s.w); s.last = p; s.buf.push(p); if (s.buf.length > 60) flush(); };
-  const up = () => { const s = st.current; if (!s.cur) return; flush(); clearInterval(s.iv); s.cur = null; s.buf = []; };
-  const pickC = c => { tick(); st.current.c = c; setCol(c); }, pickW = w => { tick(); st.current.w = w; setWd(w); };
-  const save = async () => { if (busy) return; setBusy(true); try { const blob = await new Promise(r => cv.current.toBlob(r, 'image/png')); await onSave(blob); } finally { setBusy(false); } };
-  return html`<div class="drawb" data-noswipe>
-    <div class="db-top"><button class="icbtn" aria-label="Close" onClick=${onClose}>✕</button>
-      <div class="db-who"><span class=${'db-dot' + (here ? ' on' : '')}></span>${here ? pa + ' is drawing with you ✏️' : room ? pa + " isn't here yet · open the diary on their phone" : 'live drawing needs the shared diary'}</div>
-      <button class="btn" disabled=${busy || !ink} onClick=${save}>${busy ? 'Saving…' : 'Save 💗'}</button></div>
-    <canvas ref=${cv} class="db-cv" onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${up}></canvas>
-    <div class="db-tools">${DRAW_C.map(c => html`<button class=${'db-c' + (col === c ? ' on' : '')} aria-label=${c === '#ffffff' ? 'Eraser' : 'Colour ' + c} style=${'--c:' + c} onClick=${() => pickC(c)}>${c === '#ffffff' ? '🧽' : ''}</button>`)}
-      <span class="db-sep"></span>${[3, 6, 14].map(w => html`<button class=${'db-w' + (wd === w ? ' on' : '')} aria-label=${'Brush ' + w} onClick=${() => pickW(w)}><i style=${'width:' + (w + 4) + 'px;height:' + (w + 4) + 'px'}></i></button>`)}
-      <button class="db-clear" onClick=${() => { tick(); wipe(); room && room.emit('clear', { at: Date.now() }).catch(() => {}); }}>🗑️</button></div>
+  const px = p => [p[0] * s.W, p[1] * s.H];
+  const remote = (pts, c, w, t) => { const x = s.x; x.save(); x.globalAlpha = t === 'marker' ? .4 : 1; x.strokeStyle = t === 'eraser' ? BG : c; x.lineWidth = w * s.k * (t === 'marker' ? 2.2 : 1); x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); pts.forEach((p, i) => { const [a, b] = px(p); i ? x.lineTo(a, b) : x.moveTo(a, b); }); if (pts.length === 1) { const [a, b] = px(pts[0]); x.lineTo(a + .1, b); } x.stroke(); x.restore(); };
+  const snap = () => { try { s.undo.push(s.x.getImageData(0, 0, s.W, s.H)); if (s.undo.length > 12) s.undo.shift(); s.redo = []; up({ nU: s.undo.length, nR: 0 }); } catch (e) {} };
+  const undo = () => { if (!s.undo.length) return; tick(); s.redo.push(s.x.getImageData(0, 0, s.W, s.H)); s.x.putImageData(s.undo.pop(), 0, 0); up({ nU: s.undo.length, nR: s.redo.length }); };
+  const redo = () => { if (!s.redo.length) return; tick(); s.undo.push(s.x.getImageData(0, 0, s.W, s.H)); s.x.putImageData(s.redo.pop(), 0, 0); up({ nU: s.undo.length, nR: s.redo.length }); };
+  const wipe = quiet => { if (!quiet) snap(); s.x.save(); s.x.globalAlpha = 1; s.x.globalCompositeOperation = 'source-over'; s.x.fillStyle = BG; s.x.fillRect(0, 0, s.W, s.H); s.x.restore(); s.strokes = {}; up({ ink: !!s.page }); };
+  // paint bucket: fills the area you tap, stopping at the page's lines (and at other colours), then tucks colour under the line edges
+  const flood = (nx, ny, hex) => {
+    const W = s.W, H = s.H, sx = Math.max(0, Math.min(W - 1, Math.floor(nx * W))), sy = Math.max(0, Math.min(H - 1, Math.floor(ny * H))), wall = s.wall, k0 = sy * W + sx;
+    if (wall && wall[k0]) return;
+    const img = s.x.getImageData(0, 0, W, H), d = img.data, i0 = k0 * 4, tr = d[i0], tg = d[i0 + 1], tb = d[i0 + 2];
+    const n = parseInt(hex.slice(1), 16), fr = n >> 16 & 255, fg = n >> 8 & 255, fb = n & 255;
+    if (Math.abs(tr - fr) + Math.abs(tg - fg) + Math.abs(tb - fb) < 6) return;
+    const seen = new Uint8Array(W * H), tol = 70, ok = k => !seen[k] && !(wall && wall[k]) && Math.abs(d[k * 4] - tr) + Math.abs(d[k * 4 + 1] - tg) + Math.abs(d[k * 4 + 2] - tb) <= tol;
+    const st = [k0]; seen[k0] = 1; const filled = [];
+    while (st.length) { const k = st.pop(), x = k % W; filled.push(k); d[k * 4] = fr; d[k * 4 + 1] = fg; d[k * 4 + 2] = fb; d[k * 4 + 3] = 255;
+      if (x > 0 && ok(k - 1)) { seen[k - 1] = 1; st.push(k - 1); } if (x < W - 1 && ok(k + 1)) { seen[k + 1] = 1; st.push(k + 1); }
+      if (k >= W && ok(k - W)) { seen[k - W] = 1; st.push(k - W); } if (k < W * (H - 1) && ok(k + W)) { seen[k + W] = 1; st.push(k + W); } }
+    if (wall) for (let r = 0; r < 2; r++) { const edge = []; for (const k of filled) for (const j of [k - 1, k + 1, k - W, k + W]) if (j >= 0 && j < W * H && wall[j] && !seen[j]) { seen[j] = 1; edge.push(j); d[j * 4] = fr; d[j * 4 + 1] = fg; d[j * 4 + 2] = fb; d[j * 4 + 3] = 255; } filled.length = 0; filled.push(...edge); }
+    s.x.putImageData(img, 0, 0);
+  };
+  const loadPage = (id, quiet) => {
+    const pg = CPAGES.find(p => p.id === id) || null; s.page = pg; s.lx.clearRect(0, 0, s.W, s.H); s.wall = null; s.undo = []; s.redo = [];
+    s.x.fillStyle = BG; s.x.fillRect(0, 0, s.W, s.H); s.strokes = {};
+    up({ page: pg ? pg.id : null, mode: pg ? 'colour' : ui.mode, pick: false, ink: !!pg, nU: 0, nR: 0, tool: pg && !quiet ? 'fill' : s.tool }); if (pg && !quiet) s.tool = 'fill';
+    if (!pg) return;
+    const im = new Image(); im.onload = () => { const k = Math.min(s.W / 400, s.H / 500), w = 400 * k, h = 500 * k; s.lx.clearRect(0, 0, s.W, s.H); s.lx.drawImage(im, (s.W - w) / 2, (s.H - h) / 2, w, h);
+      const a = s.lx.getImageData(0, 0, s.W, s.H).data, wall = new Uint8Array(s.W * s.H); for (let i = 0; i < wall.length; i++) wall[i] = a[i * 4 + 3] > 60 ? 1 : 0; s.wall = wall; };
+    im.src = CP_URL(pg);
+    if (!quiet && room) room.emit('page', { id: pg.id }).catch(() => {});
+  };
+  const flush = () => { if (!s.cur || !s.buf.length || !room) return; room.emit('draw', { id: s.cur, c: s.c, w: s.w, t: s.tool, p: s.buf.map(p => [+p[0].toFixed(4), +p[1].toFixed(4)]) }).catch(() => {}); s.buf = [s.buf[s.buf.length - 1]]; };
+  const pos = e => { const r = paperR.current.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+  // wet layer: a stroke is drawn opaque on its own layer and laid down in one go, so markers don't get dark blotches where they overlap
+  const wetLine = (a, b) => { const x = s.wx, [x1, y1] = px(a), [x2, y2] = px(b); x.strokeStyle = s.tool === 'eraser' ? BG : s.c; x.lineWidth = s.w * s.k * (s.tool === 'marker' ? 2.2 : 1); x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2 + (x1 === x2 && y1 === y2 ? .1 : 0), y2); x.stroke(); };
+  const down = e => { e.preventDefault(); const p = pos(e);
+    if (s.tool === 'fill') { tick(); snap(); flood(p[0], p[1], s.c); up({ ink: true }); room && room.emit('fill', { x: +p[0].toFixed(4), y: +p[1].toFixed(4), c: s.c }).catch(() => {}); return; }
+    try { paperR.current.setPointerCapture(e.pointerId); } catch (er) {} snap(); s.cur = me[0] + uid(); s.last = p; s.buf = [p]; wetR.current.style.opacity = s.tool === 'marker' ? .42 : 1; wetLine(p, p); up({ ink: true }); clearInterval(s.iv); s.iv = setInterval(flush, 60); };
+  const move = e => { if (!s.cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (evs.length ? evs : [e]).forEach(ev => { const p = pos(ev); wetLine(s.last, p); s.last = p; s.buf.push(p); }); if (s.buf.length > 60) flush(); };
+  const upP = () => { if (!s.cur) return; flush(); clearInterval(s.iv); const x = s.x; x.save(); x.globalAlpha = s.tool === 'marker' ? .42 : 1; x.drawImage(wetR.current, 0, 0); x.restore(); s.wx.clearRect(0, 0, s.W, s.H); s.cur = null; s.buf = []; };
+  const pickC = c => { tick(); s.c = c; if (s.tool === 'eraser') { s.tool = 'pen'; } up({ c, tool: s.tool, recent: [c, ...ui.recent.filter(x => x !== c)].slice(0, 5) }); };
+  const pickT = t => { tick(); s.tool = t; up({ tool: t }); };
+  const save = async () => { if (ui.busy) return; up({ busy: true }); try { const o = document.createElement('canvas'); o.width = s.W; o.height = s.H; const x = o.getContext('2d'); x.drawImage(paintR.current, 0, 0); x.drawImage(lineR.current, 0, 0); const blob = await new Promise(r => o.toBlob(r, 'image/png')); await onSave(blob); } finally { up({ busy: false }); } };
+  const pg = CPAGES.find(p => p.id === ui.page);
+  return html`<div class="db2" data-noswipe>
+    <div class="db2-top">
+      <button class="db2-ic" aria-label="Close" onClick=${onClose}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="db2-seg" role="tablist">${[['draw', '✏️ Draw'], ['colour', '🖍️ Colour']].map(([k, l]) => html`<button key=${k} role="tab" aria-selected=${ui.mode === k} class=${ui.mode === k ? 'on' : ''} onClick=${() => { tick(); if (k === 'draw') { if (s.page) loadPage(null); up({ mode: 'draw', pick: false }); if (s.tool === 'fill') pickT('pen'); } else up({ mode: 'colour', pick: !s.page }); }}>${l}</button>`)}</div>
+      <button class="db2-save" disabled=${ui.busy || !ui.ink} onClick=${save}>${ui.busy ? '…' : 'Save'}</button>
+    </div>
+    <div class="db2-who"><span class=${'db-dot' + (here ? ' on' : '')}></span>${here ? pa + ' is drawing with you' : room ? pa + " isn't here yet" : 'drawing on your own'}${pg ? html` · <button class="db2-pg" onClick=${() => { tick(); up({ pick: true }); }}>${pg.n} · ${pg.lvl} ⌄</button>` : null}</div>
+    <div class="db2-stage"><div class="db2-paper" ref=${paperR} onPointerDown=${down} onPointerMove=${move} onPointerUp=${upP} onPointerCancel=${upP}>
+      <canvas ref=${paintR}></canvas><canvas ref=${wetR} class="db2-wet"></canvas><canvas ref=${lineR} class="db2-lines"></canvas>
+    </div></div>
+    <div class="db2-dock">
+      <div class="db2-row">
+        ${DRAW_TOOLS.map(([k, e, l]) => html`<button key=${k} class=${'db2-tool' + (ui.tool === k ? ' on' : '')} aria-pressed=${ui.tool === k} aria-label=${l} onClick=${() => pickT(k)}><b>${e}</b><small>${l}</small></button>`)}
+        <span class="db2-sp"></span>
+        <button class="db2-ic sm" aria-label="Undo" disabled=${!ui.nU} onClick=${undo}><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button class="db2-ic sm" aria-label="Redo" disabled=${!ui.nR} onClick=${redo}><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+        <button class="db2-ic sm" aria-label="Clear" onClick=${() => { tick(); wipe(); room && room.emit('clear', { at: Date.now() }).catch(() => {}); }}><svg viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3"/></svg></button>
+      </div>
+      ${ui.tool !== 'fill' ? html`<label class="db2-size"><span class="db2-dotp" style=${'width:' + Math.max(4, Math.min(40, ui.w * (ui.tool === 'marker' ? 2.2 : 1))) + 'px;height:' + Math.max(4, Math.min(40, ui.w * (ui.tool === 'marker' ? 2.2 : 1))) + 'px;background:' + (ui.tool === 'eraser' ? '#e8dfe3' : ui.c)}></span><input type="range" min="2" max="40" value=${ui.w} aria-label="Brush size" onInput=${e => { s.w = +e.target.value; up({ w: s.w }); }} /></label>` : html`<p class="db2-tip">tap an area to fill it with colour</p>`}
+      <div class="db2-pal">${DRAW_PAL.map(c => html`<button key=${c} class=${'db2-c' + (ui.c === c && ui.tool !== 'eraser' ? ' on' : '')} style=${'--c:' + c} aria-label=${'Colour ' + c} onClick=${() => pickC(c)}></button>`)}
+        <label class="db2-c db2-cus" aria-label="Pick any colour"><input type="color" value=${ui.c} onInput=${e => pickC(e.target.value)} /></label></div>
+    </div>
+    ${ui.pick ? html`<div class="db2-pick" role="dialog" aria-label="Colouring pages">
+      <div class="db2-pk-h"><b>Colouring pages</b><button class="db2-ic" aria-label="Close" onClick=${() => { tick(); up({ pick: false, mode: s.page ? 'colour' : 'draw' }); }}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="db2-lv">${[['easy', 'Easy', 'big shapes'], ['medium', 'Medium', 'little scenes'], ['hard', 'Hard', 'tiny details']].map(([k, l, d]) => html`<button key=${k} class=${ui.lvl === k ? 'on' : ''} onClick=${() => { tick(); up({ lvl: k }); }}><b>${l}</b><small>${d}</small></button>`)}</div>
+      <div class="db2-grid">${CPAGES.filter(p => p.lvl === ui.lvl).map((p, i) => html`<button key=${p.id} class="db2-th" style=${'--i:' + i} onClick=${() => { tick(); loadPage(p.id); }}><img src=${CP_URL(p)} alt="" /><span>${p.n}</span></button>`)}</div>
+    </div>` : null}
   </div>`;
 }
 
@@ -8724,9 +8889,23 @@ async function imgScale(blob, maxSide, q) {
     return out ? { blob: out, w: W, h: Hh, big: k < 1 } : null;
   } finally { URL.revokeObjectURL(u); }
 }
+async function jpegInfo(blob) {
+  try { const b = new DataView(await blob.slice(0, 256 * 1024).arrayBuffer()); if (b.getUint16(0) !== 0xFFD8) return null; let o = 2, ori = 1, w = 0, h = 0;
+    while (o + 4 < b.byteLength) { const m = b.getUint16(o), L = b.getUint16(o + 2);
+      if (m === 0xFFE1 && b.getUint32(o + 4) === 0x45786966) { const t = o + 10, le = b.getUint16(t) === 0x4949, n = b.getUint16(t + b.getUint32(t + 4, le), le), d0 = t + b.getUint32(t + 4, le) + 2; for (let i = 0; i < n; i++) { const e = d0 + i * 12; if (e + 10 > b.byteLength) break; if (b.getUint16(e, le) === 0x0112) ori = b.getUint16(e + 8, le); } }
+      else if (m >= 0xFFC0 && m <= 0xFFC3) { h = b.getUint16(o + 5); w = b.getUint16(o + 7); break; }
+      o += 2 + L; }
+    return { ori, w, h }; } catch (e) { return null; }
+}
 async function shrinkImg(blob, maxH = 720) {
   const u = URL.createObjectURL(blob);
-  try { const im = await loadImg(u), k = Math.min(1, maxH / im.height), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(r, 'image/jpeg', .86)); }
+  try { const im = await loadImg(u), J = await jpegInfo(blob), ori = J ? J.ori : 1;
+    // the browser usually turns the photo upright itself; only do it by hand when it didn't (sizes still in sensor order)
+    const sideways = ori >= 5 && ori <= 8, manual = ori > 1 && J && J.w && (sideways ? (im.naturalWidth === J.w && im.naturalHeight === J.h) : false);
+    if (manual) { const W0 = im.naturalWidth, H0 = im.naturalHeight, outW = H0, outH = W0, k = Math.min(1, maxH / outH), c = document.createElement('canvas'); c.width = Math.round(outW * k); c.height = Math.round(outH * k); const x = c.getContext('2d');
+      x.scale(k, k); if (ori === 6 || ori === 5) { x.translate(outW, 0); x.rotate(Math.PI / 2); } else { x.translate(0, outH); x.rotate(-Math.PI / 2); } x.drawImage(im, 0, 0, W0, H0);
+      return await new Promise(r => c.toBlob(r, 'image/jpeg', .9)); }
+    const k = Math.min(1, maxH / im.height), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(r, 'image/jpeg', .86)); }
   finally { URL.revokeObjectURL(u); }
 }
 async function parseEpub(file) {
